@@ -144,7 +144,7 @@ export const stack = [
   },
   {
     layer: "Testing and docs",
-    tools: "Jest, Vitest, Playwright, JMeter, manual edge-case tests, Claude Code",
+    tools: "Jest, Vitest, Playwright, JMeter, manual edge-case tests, Claude Code, Antigravity",
     used: "Load tests at Meditab, automated tests and written results in every project below",
   },
 ];

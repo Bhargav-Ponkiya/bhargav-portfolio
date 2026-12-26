@@ -21,26 +21,6 @@ const at = <T extends THREE.Object3D>(object: T, x: number, y: number, z: number
 
 // Each part is a small working model of what its layer does.
 const builders: Record<string, Parts> = {
-  // The screen he sits behind, with a small chart
-  screen(group, _dark, accent) {
-    const screen = new THREE.Group();
-    screen.add(box(3.42, 1, 0.14, paint(BLACK), 0.07));
-    const line = paint(GREY);
-    [1.05, 0.8].forEach((w, i) => screen.add(at(box(w, 0.1, 0.04, line, 0.02), -1.4 + w / 2, 0.24 - i * 0.2, 0.08)));
-    screen.add(at(box(0.62, 0.2, 0.05, paint(accent), 0.05), -1.09, -0.24, 0.08));
-    const bars = Array.from({ length: 7 }, (_, i) =>
-      at(box(0.15, 1, 0.05, paint(i === 5 ? accent : WHITE), 0.03), 0.02 + i * 0.23, 0, 0.08),
-    );
-    screen.add(...bars);
-    group.add(at(screen, 0, 0.5, 1.2));
-    return (t) =>
-      bars.forEach((b, i) => {
-        const h = 0.36 + 0.24 * Math.sin(t * 0.9 + i * 1.3) * Math.cos(t * 0.35 + i);
-        b.scale.y = h;
-        b.position.y = h / 2 - 0.33;
-      });
-  },
-
   // A web page lying on its back
   frontend(group, dark, accent) {
     const card = paint(dark ? WHITE : BLACK);

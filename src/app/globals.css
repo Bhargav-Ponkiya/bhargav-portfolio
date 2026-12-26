@@ -198,11 +198,49 @@ mark {
 }
 
 /* ── 3D ── */
-.hero-scene {
-  aspect-ratio: 6.2 / 7.4;
-  max-height: 17rem;
-  width: 100%;
-  order: -1;
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+/* The rocket flies up behind the text */
+.game-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.game-floor {
+  position: relative;
+  height: 27rem;
+}
+
+.game-hint {
+  position: absolute;
+  inset: auto 0 0.75rem;
+  padding-inline: 1.25rem;
+  text-align: center;
+  color: var(--soft);
+  pointer-events: none;
+}
+
+.portrait {
+  position: relative;
+  aspect-ratio: 1 / 1.08;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--lime);
+}
+
+.portrait-image {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 118%;
+  max-width: none;
+  translate: calc(-50% + var(--turn-x, 0) * 14px) calc(2% + var(--turn-y, 0) * 8px);
+  transition: translate 0.25s ease-out;
 }
 
 /* A picture that stays while its text scrolls past */
@@ -227,15 +265,15 @@ mark {
   perspective: 60rem;
 }
 
-.tilt > a {
+.tilt > * {
   transform: rotateX(calc(var(--turn-y, 0) * -9deg)) rotateY(calc(var(--turn-x, 0) * 12deg));
   transition: transform 0.25s ease-out;
 }
 
 @media (min-width: 64rem) {
-  .hero-scene {
-    order: 0;
-    max-height: none;
+  .game-floor {
+    height: max(21rem, calc(100svh - 36.5rem));
+    max-height: 30rem;
   }
 
   .scrolly-picture {
@@ -290,7 +328,7 @@ mark {
     position: relative;
     display: block;
     height: 8.5rem;
-    margin-top: 4rem;
+    margin-top: 3rem;
   }
 
   .timeline li {

@@ -1,28 +1,26 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Scene3D, Stage } from "@/three/stage";
 
-const scenes: Record<string, () => Promise<{ create: () => Scene3D }>> = {
-  hero: () => import("@/three/hero"),
+const scenes: Record<string, () => Promise<{ create: (canvas: HTMLCanvasElement) => Scene3D }>> = {
+  game: () => import("@/three/game"),
   stack: () => import("@/three/stack"),
   values: () => import("@/three/values"),
 };
 
 /**
- * A 3D canvas that loads when it is nearly on screen. `children` is shown
- * until then, and stays if the browser has no WebGL.
+ * A 3D canvas that loads when it is nearly on screen. The page has to make
+ * sense without it: some browsers have no WebGL.
  */
 export default function Scene({
   name,
   active = 0,
   className = "",
-  children,
 }: {
   name: keyof typeof scenes;
   active?: number;
   className?: string;
-  children?: ReactNode;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const latest = useRef(active);
@@ -30,7 +28,7 @@ export default function Scene({
 
   useEffect(() => {
     const element = canvas.current!;
-    const controller = new AbortController();
+    let gone = false;
     let mounted: Stage | undefined;
     const observer = new IntersectionObserver(
       async ([entry]) => {
@@ -42,19 +40,20 @@ export default function Scene({
             scenes[name](),
             document.fonts.ready,
           ]);
-          mounted = await mount(element, create, controller.signal);
-          if (controller.signal.aborted) return mounted.dispose();
+          if (gone) return;
+          mounted = mount(element, create);
           mounted.select(latest.current);
           setStage(mounted);
         } catch {
           // No WebGL: the page works without the picture.
+          element.dispatchEvent(new Event("noscene"));
         }
       },
       { rootMargin: "700px" },
     );
     observer.observe(element);
     return () => {
-      controller.abort();
+      gone = true;
       observer.disconnect();
       mounted?.dispose();
     };
@@ -67,9 +66,6 @@ export default function Scene({
 
   return (
     <div className={`relative ${className}`}>
-      {children && (
-        <div className={`h-full transition-opacity duration-300 ${stage ? "opacity-0" : ""}`}>{children}</div>
-      )}
       <canvas
         aria-hidden="true"
         ref={canvas} className="absolute inset-0 h-full w-full"

@@ -1,45 +1,50 @@
 import Image from "next/image";
-import poster from "@/assets/hero-poster.webp";
+import portrait from "@/assets/portrait-cutout.webp";
 import { profile } from "@/content/profile";
-import Scene from "./Scene";
+import Game from "./Game";
+import Tilt from "./Tilt";
 import Timeline from "./Timeline";
 
 export default function Hero() {
   return (
-    <section aria-labelledby="intro" className="wrap pt-6 pb-16 lg:pt-4 lg:pb-20">
-      <div className="grid gap-x-8 gap-y-4 lg:grid-cols-[1.35fr_1fr] lg:items-center">
-        <div>
-          <h1 id="intro" className="text-[clamp(2.6rem,5.4vw,4.9rem)] leading-[0.98]">
-            I build the whole product, from idea to launch.
-          </h1>
-          <p className="mt-6 max-w-2xl text-xl leading-snug">
-            I’m Bhargav Ponkiya, a tech lead and full-stack engineer in India with more than
-            four years of experience. I design, build, test,
-            document and launch it all: frontend, backend, database, AI and voice.
-          </p>
-          <p className="mt-4 max-w-2xl text-lg text-soft">
-            TypeScript, Node.js, NestJS, Next.js, React, PostgreSQL and AWS.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-2.5">
-            <a href="#book" className="button button-solid">
-              Book a 15-minute call
-            </a>
-            <a href={profile.cv} className="button">
-              Read my CV
-            </a>
+    <>
+      <section aria-labelledby="intro" className="hero">
+        <div className="hero-text wrap grid gap-x-12 gap-y-6 pt-6 lg:grid-cols-[1fr_20rem] lg:items-center lg:pt-10">
+          <div>
+            <h1 id="intro" className="text-[clamp(2.6rem,5.6vw,5.1rem)] leading-[0.98]">
+              I build the whole product, from idea to launch.
+            </h1>
+            <p className="mt-5 max-w-2xl text-xl leading-snug">
+              I’m Bhargav Ponkiya, a tech lead and full-stack engineer in India with more than
+              four years of experience. I design, build, test, document and launch it all:
+              frontend, backend, database, AI and voice.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2.5">
+              <a href="#book" className="button button-solid">
+                Book a 15-minute call
+              </a>
+              <a href={profile.cv} className="button bg-page">
+                Read my CV
+              </a>
+            </div>
           </div>
+          <Tilt className="order-first w-36 sm:w-48 lg:order-none lg:w-full">
+            <div className="portrait">
+              <Image
+                src={portrait}
+                alt="Bhargav Ponkiya"
+                sizes="(min-width: 64rem) 420px, 240px"
+                preload
+                className="portrait-image"
+              />
+            </div>
+          </Tilt>
         </div>
-        <Scene name="hero" className="hero-scene">
-          <Image
-            src={poster}
-            alt="Bhargav Ponkiya, on top of the layers of a product: frontend, backend, AI and voice, database, cloud"
-            sizes="(min-width: 64rem) 520px, 90vw"
-            preload
-            className="h-full w-full object-contain"
-          />
-        </Scene>
+        <Game />
+      </section>
+      <div className="wrap pb-16 lg:pb-20">
+        <Timeline />
       </div>
-      <Timeline />
-    </section>
+    </>
   );
 }

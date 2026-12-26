@@ -8,7 +8,12 @@ export interface Scene3D {
   /** `pointer` runs from -1 to 1 on both axes, already smoothed. */
   update(time: number, dt: number, pointer: THREE.Vector2): void;
   select?(index: number): void;
-  ready?: Promise<unknown>;
+  /** Places the camera itself, instead of fitting `view`. */
+  layout?(camera: THREE.PerspectiveCamera): void;
+  /** Jumps to the finished state, for visitors who turned motion off. */
+  finish?(): void;
+  /** Listens for input. Returns how to stop. */
+  attach?(camera: THREE.PerspectiveCamera): () => void;
 }
 
 export interface Stage {
@@ -17,18 +22,17 @@ export interface Stage {
 }
 
 /** Runs a scene in a canvas. It only draws while the canvas is on screen. */
-export async function mount(
+export function mount(
   canvas: HTMLCanvasElement,
-  create: () => Scene3D,
-  signal: AbortSignal,
-): Promise<Stage> {
+  create: (canvas: HTMLCanvasElement) => Scene3D,
+): Stage {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
 
-  const { scene, view, update, select, ready } = create();
+  const { scene, view, update, select, layout, attach, finish } = create(canvas);
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.55;
@@ -46,8 +50,11 @@ export async function mount(
     camera.aspect = w / h;
     const slope = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const distance = Math.max(view.height / 2 / slope, view.width / 2 / (slope * camera.aspect));
-    camera.position.copy(view.target).addScaledVector(direction, distance);
-    camera.lookAt(view.target);
+    if (layout) layout(camera);
+    else {
+      camera.position.copy(view.target).addScaledVector(direction, distance);
+      camera.lookAt(view.target);
+    }
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
   };
@@ -92,7 +99,8 @@ export async function mount(
   };
   // Without motion the scene jumps to its finished state.
   const settle = () => {
-    for (let i = 0; i < 80; i++) update((time += 0.05), 0.05, pointer);
+    if (finish) finish();
+    else for (let i = 0; i < 80; i++) update((time += 0.05), 0.05, pointer);
     renderer.render(scene, camera);
   };
 
@@ -105,7 +113,6 @@ export async function mount(
     );
   };
 
-  await ready;
   const observers = [
     new ResizeObserver(resize),
     new IntersectionObserver(([entry]) => {
@@ -113,11 +120,13 @@ export async function mount(
       run();
     }),
   ];
+  const detach = still ? undefined : attach?.(camera);
   const dispose = () => {
     cancelAnimationFrame(frame);
     for (const o of observers) o.disconnect();
     document.removeEventListener("visibilitychange", run);
     window.removeEventListener("pointermove", onMove);
+    detach?.();
     scene.traverse((o) => {
       if (!(o instanceof THREE.Mesh)) return;
       o.geometry.dispose();
@@ -129,13 +138,10 @@ export async function mount(
     scene.environment?.dispose();
     renderer.dispose();
   };
-  if (signal.aborted) {
-    dispose();
-    return { select() {}, dispose() {} };
-  }
 
-  update(0, 0, pointer);
   resize();
+  update(0, 0, pointer);
+  renderer.render(scene, camera);
   if (still) settle();
   for (const o of observers) o.observe(canvas);
   document.addEventListener("visibilitychange", run);
