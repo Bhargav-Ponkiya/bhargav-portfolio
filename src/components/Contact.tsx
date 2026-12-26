@@ -25,8 +25,8 @@ export default function Contact() {
     const section = sectionRef.current;
     if (!section) return;
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
         warmCal();
         observer.disconnect();
       },

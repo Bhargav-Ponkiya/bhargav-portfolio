@@ -115,8 +115,9 @@ export function mount(
 
   const observers = [
     new ResizeObserver(resize),
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+    // A busy page reports several changes at once. The last one is true now.
+    new IntersectionObserver((entries) => {
+      visible = entries[entries.length - 1].isIntersecting;
       run();
     }),
   ];

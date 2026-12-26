@@ -31,8 +31,8 @@ export default function Scene({
     let gone = false;
     let mounted: Stage | undefined;
     const observer = new IntersectionObserver(
-      async ([entry]) => {
-        if (!entry.isIntersecting) return;
+      async (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
         observer.disconnect();
         try {
           const [{ mount }, { create }] = await Promise.all([
