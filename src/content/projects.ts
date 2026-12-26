@@ -50,7 +50,7 @@ export const projects: Project[] = [
       text: "Sun: 56 positions in 8 cities. Search: the live AI, first 23 of 30, then 28 after I improved its instructions, and 9 of 10 other searches. All 26 Dec 2026.",
       url: "https://github.com/Bhargav-Ponkiya/storeysun#measured",
     },
-    limit: "The buildings, flats and prices are invented. It counts direct sun under a clear sky. The 3D missed its speed targets on a slowed-down laptop, and a real phone hasn’t been measured yet.",
+    limit: "The buildings, flats and prices are invented. It counts direct sun under a clear sky. The 3D ran smoothly on my Android phone, but missed its speed targets on a slowed-down laptop.",
     stack: "TypeScript, React, Three.js, Hono, Cloudflare Workers, D1, Workers AI",
     live: "https://storeysun.bhargavp.workers.dev",
     code: "https://github.com/Bhargav-Ponkiya/storeysun",
