@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import CalScheduler, { warmCal } from "./CalScheduler";
 import { profile } from "@/content/profile";
-import { regions } from "@/lib/regions";
 
 const calls = [
   { slug: "bhargav-ponkiya-nbumta/15min", label: "15 minutes", desc: "Meet and see if we fit" },
@@ -111,6 +110,9 @@ export default function Contact() {
                 );
               })}
             </div>
+            <p className="mt-4 text-soft">
+              The calendar shows times in your own time zone. If none of them suit you, write to me.
+            </p>
           </div>
 
         {selected && (
@@ -165,18 +167,6 @@ export default function Contact() {
           </div>
         </div>
 
-        <div className="mt-14">
-          <h3 className="text-2xl">Good times to talk</h3>
-          <p className="mt-2 text-soft">In your own time zone.</p>
-          <dl className="mt-4 grid grid-cols-2 gap-x-6 sm:gap-x-10 lg:grid-cols-3">
-            {regions.map((r) => (
-              <div key={r.name} className="border-t border-line py-3">
-                <dt className="font-semibold">{r.name}</dt>
-                <dd className="text-soft">{r.window}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
       </div>
     </section>
   );
