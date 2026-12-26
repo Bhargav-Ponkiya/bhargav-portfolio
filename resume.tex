@@ -1,4 +1,4 @@
-\documentclass[10pt]{resume}
+\documentclass[11pt]{resume}
 \usepackage{fontawesome5}
 \usepackage[left=0.45in,top=0.32in,right=0.45in,bottom=0.32in]{geometry}
 \usepackage{xcolor}
@@ -11,6 +11,8 @@
 \name{Bhargav Ponkiya}
 
 \hypersetup{
+    pdftitle={Bhargav Ponkiya - CV},
+    pdfauthor={Bhargav Ponkiya},
     colorlinks=true,
     linkcolor=black,
     urlcolor=lightblue
@@ -35,70 +37,87 @@
 %  PROFESSIONAL SUMMARY
 % ================================================================
 \begin{rSection}{Summary}
-Full-Stack Engineer and Tech Lead with \textbf{4+ years of experience} architecting scalable web applications, real-time voice AI systems, and cloud-native backends. Proven track record directing technical architecture from rapid proof-of-concept to production, optimizing AWS cloud infrastructure, and integrating third-party enterprise platforms. Experienced in leading international technical walkthroughs and shipping systems with \textbf{TypeScript, Node.js, NestJS, Next.js, Python, AWS}, and production LLM APIs (\textbf{OpenAI Realtime, Gemini, Claude}).
+Tech Lead and Full-Stack Systems Engineer with \textbf{4+ years of experience} architecting scalable web applications, real-time voice AI pipelines, and cloud-native backends. Built three live, open-source AI products with published test results. At work: end-to-end \textbf{Model Context Protocol (MCP)} integrations, lower AWS costs, and features taken from prototype to production with \textbf{Claude Code} and strict code review. Core stack: \textbf{TypeScript, Node.js, NestJS, Next.js, PostgreSQL, AWS}, and production LLM APIs (\textbf{OpenAI Realtime, Gemini, Claude}).
 \end{rSection}
 \vspace{-0.55em}
+
+% ================================================================
+%  PERSONAL PROJECTS (keep in step with src/content/projects.ts)
+% ================================================================
+\begin{rSection}{Personal Projects (all live, open source)}
+
+% --- Debrief ---
+\textbf{\small\href{https://debrief-bhargavp.vercel.app}{Debrief -- Voice Support Agent That Shows Its Sources}}
+{\small $|$ \href{https://github.com/Bhargav-Ponkiya/debrief}{GitHub}}\\
+{\small\textit{TypeScript, Node.js, React, LiveKit (WebRTC), Deepgram, Gemini, MongoDB Vector Search}}
+\begin{itemize}[leftmargin=1.4em, itemsep=-0.15em, topsep=0.04em]
+  \item Answers callers from a company's own documents, shows the passage behind each answer, and says so when the documents don't have it: \textbf{0 invented answers in 40 test replies} (10 unanswerable questions, 4 runs).
+  \item Median reply of \textbf{0.94\,s} measured at the server, 1.59\,s for the caller (22 replies in 4 live calls, Dec 2026).
+  \item Every change to the agent is tested against the old version first; the test blocked \textbf{16 of 18} harmful changes (one run).
+\end{itemize}
+
+\vspace{0.5em}
+
+% --- PulseBoard ---
+\textbf{\small\href{https://pulseboard-bhargavp.vercel.app}{PulseBoard -- Finds the Change That Broke Production}}
+{\small $|$ \href{https://github.com/Bhargav-Ponkiya/PulseBoard}{GitHub}}\\
+{\small\textit{TypeScript, NestJS, Next.js, PostgreSQL, MongoDB, Redis, RabbitMQ, Gemini, MCP}}
+\begin{itemize}[leftmargin=1.4em, itemsep=-0.15em, topsep=0.04em]
+  \item Groups errors into one incident, ranks recent commits as causes and writes a report that cites its evidence. An \textbf{MCP server} lets Claude Code ask what broke.
+  \item Public accuracy benchmark: on 30 unseen scripted incidents, innocent commits blamed fell from \textbf{10 of 10 to 0 of 10}, and the right commit came first in 10 of 20, up from 5.
+\end{itemize}
+
+\vspace{0.5em}
+
+% --- Tillpause ---
+\textbf{\small\href{https://tillpause-bhargavp.vercel.app}{Tillpause -- AI Refund Desk With Human Approval}}
+{\small $|$ \href{https://github.com/Bhargav-Ponkiya/tillpause}{GitHub}}\\
+{\small\textit{n8n, TypeScript, Node.js, PostgreSQL, Docker, Gemini}}
+\begin{itemize}[leftmargin=1.4em, itemsep=-0.15em, topsep=0.04em]
+  \item AI reads the request; the money rules are plain code. Larger refunds wait for a manager's signed, single-use link, and every step is written to an audit log.
+  \item \textbf{0 refunds outside the rules} in 30 test messages, 14 of them hostile. The public demo replays recorded runs.
+\end{itemize}
+
+\end{rSection}
+\vspace{-0.5em}
 
 % ================================================================
 %  SKILLS
 % ================================================================
 \begin{rSection}{Skills}
 \begin{tabular}{@{} >{\bfseries}l @{\hspace{3.5ex}} l }
-Languages        & JavaScript, TypeScript, Python, SQL \\[0.1ex]
+Languages        & JavaScript, TypeScript, SQL, Python (Foundational) \\[0.1ex]
 Frontend         & React.js, Next.js, Redux, Tailwind CSS, React Query \\[0.1ex]
 Backend          & Node.js, Express.js, NestJS, GraphQL, REST APIs, tRPC, WebSockets \\[0.1ex]
 Databases        & PostgreSQL, MySQL, MongoDB, DynamoDB, Redis, pgvector \\[0.1ex]
-Cloud \& DevOps  & AWS (S3, EC2, CloudFront, CloudWatch, Lambda), Docker, GitHub Actions, Render, Vercel \\[0.1ex]
-Architecture     & Microservices, Event-Driven Architecture, RabbitMQ, Nx Monorepo \\[0.1ex]
-AI / LLM         & OpenAI Realtime API, Gemini, Claude, ElevenLabs, Deepgram, LiveKit, RAG, pgvector \\[0.1ex]
-Tools            & Git, Postman, JMeter, Jira, WebRTC, SSE, Odoo ATS, Recruitee ATS
+Cloud \& DevOps  & AWS (S3, EC2, CloudFront, CloudWatch, Lambda), Docker, GitHub Actions \\[0.1ex]
+Architecture     & Microservices, Event-Driven Architecture, RabbitMQ, n8n, Nx Monorepo \\[0.1ex]
+AI / LLM         & MCP, OpenAI Realtime API, Gemini, Claude, ElevenLabs, Deepgram, LiveKit, RAG \\[0.1ex]
+Tools            & Claude Code, Git, Postman, JMeter, Jira, WebRTC, SSE, Odoo ATS, Recruitee ATS
 \end{tabular}
 \end{rSection}
 \vspace{-0.55em}
 
 % ================================================================
-%  EXPERIENCE — PAGE 1
+%  EXPERIENCE
 % ================================================================
 \begin{rSection}{Experience}
 
 % ---------------------------------------------------------------
 %  COMPANY 1 — GRAIXL (Current)
 % ---------------------------------------------------------------
-{\large\textbf{GRAIXL}} \hfill \textbf{July 2026 -- Present}\\[-0.1em]
+{\large\textbf{GRAIXL}} \hfill \textbf{Jul 2026 -- Present}\\[-0.1em]
 {\small Tech Lead $|$ Remote}
-\begin{itemize}[leftmargin=1.4em, itemsep=-0.38em, topsep=0.12em]
-  \item Provide \textbf{technical leadership} driving end-to-end architecture, core development, and production system releases across web applications and real-time AI services.
-  \item Architected a real-time multilingual voice AI pipeline integrating \textbf{OpenAI Realtime API, ElevenLabs, Deepgram STT/TTS}, and \textbf{LiveKit Cloud (WebRTC)}, achieving sub-second perceived latency.
-  \item Implemented candidate video verification via \textbf{periodic random face-frame capture}; conducted conversational video AI avatar POCs with \textbf{Simli} and \textbf{ProtoFace}.
-  \item Decoupled compute-intensive background workloads using \textbf{RabbitMQ} message queues for fully asynchronous, non-blocking processing.
-  \item Managed AWS cloud infrastructure (\textbf{S3, CloudFront, EC2, CloudWatch}) and CI/CD automation; audited cloud assets and decommissioned idle instances to save \textbf{$\sim$\$150/month}.
+\begin{itemize}[leftmargin=1.4em, itemsep=-0.15em, topsep=0.12em]
+  \item Provide \textbf{technical leadership} driving end-to-end architecture, core AI feature development, and production releases across web applications and real-time voice services.
+  \item Implemented an end-to-end \textbf{Model Context Protocol (MCP)} API with standard authentication on the core platform, enabling external AI clients (\textbf{Claude Code} custom connector) to interact directly with product workflows.
+  \item Architected a real-time multilingual voice AI pipeline integrating \textbf{OpenAI Realtime API, ElevenLabs, Deepgram STT/TTS}, and \textbf{LiveKit Cloud (WebRTC)}.
+  \item Implemented candidate video verification via \textbf{periodic random face-frame capture}; prototyped conversational video AI avatars with \textbf{Simli} and \textbf{ProtoFace}; decoupled async workloads using \textbf{RabbitMQ}.
+  \item Managed AWS infrastructure (\textbf{EC2, S3, CloudFront, CloudWatch}) and GitHub Actions CI/CD; analyzed 1-month CloudWatch CPU/memory logs and alarms to downsize EC2 (\textbf{t3.xlarge $\rightarrow$ t3.large}) alongside legacy cleanup, saving \textbf{$\sim$\$220/month}.
   \item Integrated \textbf{Odoo ATS} and \textbf{Recruitee ATS} via webhooks and REST APIs; conducted direct technical walkthroughs and product onboarding for international client teams.
 \end{itemize}
 
-\vspace{0.08em}
-
-% ---------------------------------------------------------------
-%  COMPANY 2 — Upsquare Technologies
-% ---------------------------------------------------------------
-{\large\textbf{Upsquare Technologies}} \hfill \textbf{Feb 2026 -- Jul 2026}\\[-0.1em]
-{\small Software Engineer $|$ Ahmedabad, Gujarat}
-
-% --- SMG ---
-\vspace{0.05em}
-\textbf{\small\href{https://swaymegood.com/}{SMG (Sway Me Good) -- Influencer Marketing Platform}}
-{\small\textit{$|$ Node.js, tRPC, GraphQL, AWS Lambda, DynamoDB, Nx Monorepo, Azure OpenAI API}}
-\begin{itemize}[leftmargin=1.4em, itemsep=-0.38em, topsep=0.04em]
-  \item Built \textit{Loyalty} and \textit{Campaign-Auth-Score} services in an \textbf{Nx monorepo (25+ microservices)}; engineered an AI authenticity scoring engine (\textbf{Azure OpenAI API}) with scheduled \textbf{AWS Lambda} jobs and \textbf{DynamoDB}.
-  \item Designed typed API contracts using \textbf{tRPC} and \textbf{GraphQL}, optimizing data-fetching throughput across analytics dashboards.
-\end{itemize}
-
-% --- VERSYS ---
-\vspace{0.04em}
-\textbf{\small VERSYS -- Compliance \& Document Management System}
-{\small\textit{$|$ Node.js, Express.js, Claude Sonnet, Puppeteer, AWS S3, React, React Query, Tailwind CSS}}
-\begin{itemize}[leftmargin=1.4em, itemsep=-0.38em, topsep=0.04em]
-  \item Built a centralised compliance portal and engineered an automated document generation pipeline combining \textbf{Salus API + Claude Sonnet} to render safety PDFs via \textbf{Puppeteer} to \textbf{AWS S3}; tuned \textbf{React Query} caching to eliminate redundant API requests.
-\end{itemize}
+\vspace{0.5em}
 
 \end{rSection}
 
@@ -110,18 +129,48 @@ Tools            & Git, Postman, JMeter, Jira, WebRTC, SSE, Odoo ATS, Recruitee 
 \begin{rSection}{Experience (Continued)}
 
 % ---------------------------------------------------------------
+%  COMPANY 2 — Upsquare Technologies
+% ---------------------------------------------------------------
+{\large\textbf{Upsquare Technologies}} \hfill \textbf{Feb 2026 -- Jul 2026}\\[-0.1em]
+{\small Software Engineer $|$ Ahmedabad, Gujarat}
+
+% --- SMG ---
+\vspace{0.05em}
+\textbf{\small\href{https://swaymegood.com/}{SMG (Sway Me Good) -- Influencer Marketing Platform}}
+{\small\textit{$|$ Node.js, tRPC, GraphQL, AWS Lambda, DynamoDB, Nx Monorepo, Azure OpenAI API}}
+\begin{itemize}[leftmargin=1.4em, itemsep=-0.15em, topsep=0.04em]
+  \item Built \textit{Loyalty} and \textit{Campaign-Auth-Score} services in an \textbf{Nx monorepo (25+ microservices)}; engineered an AI authenticity scoring engine (\textbf{Azure OpenAI API}) with scheduled \textbf{AWS Lambda} jobs and \textbf{DynamoDB}.
+  \item Designed typed API contracts using \textbf{tRPC} and \textbf{GraphQL}, optimizing data-fetching throughput across analytics dashboards.
+\end{itemize}
+
+% --- VERSYS ---
+\vspace{0.3em}
+\textbf{\small VERSYS -- Compliance \& Document Management System}
+{\small\textit{$|$ Node.js, Express.js, Claude Sonnet, Puppeteer, AWS S3, React, React Query, Tailwind CSS}}
+\begin{itemize}[leftmargin=1.4em, itemsep=-0.15em, topsep=0.04em]
+  \item Built a centralized compliance portal and engineered an automated document generation pipeline combining \textbf{Salus API + Claude Sonnet} to render safety PDFs via \textbf{Puppeteer} to \textbf{AWS S3}; tuned \textbf{React Query} caching to eliminate redundant API requests.
+\end{itemize}
+
+% --- Spinoto, SignPe ---
+\vspace{0.3em}
+\textbf{\small Also:}
+{\small landing page and admin panel for \href{https://spinoto.com}{Spinoto} (mechanic booking, Next.js); role-based access control for \href{https://signpe.com/}{SignPe} (payments, NestJS, PostgreSQL).}
+
+\vspace{0.5em}
+
+% ---------------------------------------------------------------
 %  COMPANY 3 — Meditab Software
 % ---------------------------------------------------------------
 {\large\textbf{Meditab Software}} \hfill \textbf{Dec 2022 -- Jan 2026}\\[-0.1em]
 {\small Programmer Analyst $|$ Ahmedabad, Gujarat}
-\begin{itemize}[leftmargin=1.4em, itemsep=-0.38em, topsep=0.12em]
-  \item Developed and maintained internal web applications (\textbf{Node.js, Express, PostgreSQL, React}) supporting QA automation workflows used daily by engineering teams.
+\begin{itemize}[leftmargin=1.4em, itemsep=-0.15em, topsep=0.12em]
+  \item Developed and maintained internal web applications (\textbf{Node.js, Express, PostgreSQL, React}) for automation workflows that QA teams used daily.
   \item Integrated \textbf{Socket.io} for live script execution tracking and activity feeds, improving real-time visibility for QA teams.
-  \item Optimised database throughput via \textbf{connection pooling} and query tuning; reduced redundant re-renders using \textbf{React.memo} and \textbf{useCallback}.
+  \item Optimized database throughput via \textbf{connection pooling} and query tuning; reduced redundant re-renders using \textbf{React.memo} and \textbf{useCallback}.
   \item Offloaded computational workloads using \textbf{Worker Threads}; benchmarked concurrent API performance with \textbf{JMeter} to identify and resolve throughput bottlenecks.
 \end{itemize}
 
-\vspace{0.08em}
+\vspace{0.5em}
 
 % ---------------------------------------------------------------
 %  COMPANY 4 — Codient Tech
@@ -132,48 +181,9 @@ Tools            & Git, Postman, JMeter, Jira, WebRTC, SSE, Odoo ATS, Recruitee 
 
 \textbf{\small\href{https://dausto.com}{Dausto -- E-Commerce Platform}}
 {\small\textit{$|$ TypeScript, Express.js, MongoDB, React + Vite (Admin), Next.js (Storefront), Formik, Zod, MSG91}}
-\begin{itemize}[leftmargin=1.4em, itemsep=-0.38em, topsep=0.04em]
+\begin{itemize}[leftmargin=1.4em, itemsep=-0.15em, topsep=0.04em]
   \item Built core e-commerce modules across \href{https://admin.dausto.com}{React + Vite admin panel} and \href{https://dausto.com}{Next.js storefront} backed by a TypeScript + Express + MongoDB API.
   \item Implemented \textbf{Formik + Zod} form validation and \textbf{MSG91} OTP authentication for customer onboarding and automated order notifications.
-\end{itemize}
-
-\end{rSection}
-\vspace{-0.5em}
-
-% ================================================================
-%  PERSONAL PROJECTS (3 Featured Showcases)
-% ================================================================
-\begin{rSection}{Personal Projects}
-
-% --- NovaTel ---
-\textbf{\small\href{https://voice-agent-bhargavp.vercel.app}{NovaTel -- AI Voice Agent with Self-Healing Prompt Pipeline}}
-{\small $|$ \href{https://github.com/Bhargav-Ponkiya/voice_agent}{GitHub}}\\
-{\small\textit{Node.js, React, TypeScript, LiveKit, WebRTC, Deepgram STT/TTS, Gemini API, MongoDB, Socket.IO}}
-\begin{itemize}[leftmargin=1.4em, itemsep=-0.38em, topsep=0.04em]
-  \item Built a real-time telecom billing voice agent with \textbf{Deepgram STT}, \textbf{Gemini LLM}, and \textbf{Deepgram Aura TTS}; audio transport via \textbf{LiveKit WebRTC} with \textbf{Socket.IO} control events ($\sim$1.3s latency).
-  \item Engineered an autonomous self-healing prompt pipeline: post-call Gemini QA rubric evaluation generates surgical patches into MongoDB, auto-loaded for subsequent calls.
-\end{itemize}
-
-\vspace{0.06em}
-
-% --- n8n HITL ---
-\textbf{\small\href{https://github.com/Bhargav-Ponkiya/n8n-hitl-ai-agent}{Enterprise AI Agent -- Cryptographic Human-in-the-Loop (HITL) Governance}}
-{\small $|$ \href{https://github.com/Bhargav-Ponkiya/n8n-hitl-ai-agent}{GitHub}}\\
-{\small\textit{n8n, Local LLMs, HMAC Authentication, Webhooks, Docker, REST APIs}}
-\begin{itemize}[leftmargin=1.4em, itemsep=-0.38em, topsep=0.04em]
-  \item Built a self-hosted, zero-API-cost customer support pipeline in \textbf{n8n} using \textbf{local LLMs} for high-risk Tier-2 actions (refunds, credit adjustments).
-  \item Enforced a \textbf{cryptographic HMAC-signed HITL approval gate} preventing unauthorized financial execution or AI hallucinations.
-\end{itemize}
-
-\vspace{0.06em}
-
-% --- PulseBoard ---
-\textbf{\small\href{https://pulse-board-bhargavp.vercel.app/}{PulseBoard -- AI-Powered Developer Observability Platform}}
-{\small $|$ \href{https://github.com/Bhargav-Ponkiya/PulseBoard}{GitHub}}\\
-{\small\textit{NestJS Microservices, Next.js, MongoDB, PostgreSQL, Redis, RabbitMQ, SSE, Gemini API}}
-\begin{itemize}[leftmargin=1.4em, itemsep=-0.38em, topsep=0.04em]
-  \item Open-source Datadog alternative correlating downtime with GitHub commits and error logs; generates automated root-cause reports via \textbf{Gemini Flash}.
-  \item \textbf{4-service NestJS monorepo} over \textbf{RabbitMQ}; semantic log search via \textbf{MongoDB Atlas Vector Search (HNSW)}; \textbf{Redis SETNX} alert debouncing.
 \end{itemize}
 
 \end{rSection}

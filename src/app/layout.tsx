@@ -1,44 +1,99 @@
-import type { Metadata } from "next";
-import { Inter, Outfit } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { profile } from "@/content/profile";
+import { projects } from "@/content/projects";
+import { themeScript } from "@/lib/theme-script";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
+// Fonts live in the repo, so a build never depends on Google Fonts answering.
+const archivo = localFont({
+  src: "../fonts/archivo.woff2",
+  variable: "--font-archivo",
+  weight: "100 900",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
 
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
+const jetbrainsMono = localFont({
+  src: "../fonts/jetbrains-mono.woff2",
+  variable: "--font-jetbrains",
+  weight: "100 800",
+  preload: false,
 });
+
+const title = `${profile.name} | AI products that show their work`;
+const description =
+  "Tech lead and full-stack engineer. Try three live AI products: a voice agent, an incident finder and a refund desk.";
 
 export const metadata: Metadata = {
-  title: "Bhargav Ponkiya | Tech Lead & Voice AI Systems Engineer",
-  description: "Portfolio of Bhargav Ponkiya, a Tech Lead and Full-Stack Systems Engineer specializing in real-time voice AI, distributed systems, and scalable cloud architectures.",
+  metadataBase: new URL(profile.site),
+  alternates: { canonical: "/" },
+  title,
+  description,
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: profile.name,
+    title,
+    description,
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: `I build AI products that show their work. ${profile.name}`,
+      },
+    ],
+  },
+  twitter: { card: "summary_large_image" },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#151716" },
+  ],
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.title,
+  url: profile.site,
+  email: `mailto:${profile.email}`,
+  sameAs: [profile.github, profile.linkedin],
+  subjectOf: projects.map((p) => ({
+    "@type": "WebApplication",
+    name: p.name,
+    url: p.live,
+    description: p.promise,
+  })),
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${outfit.variable} antialiased scroll-smooth`}
+      data-theme="light"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+      className={`${archivo.variable} ${jetbrainsMono.variable} antialiased`}
     >
-      <body className="min-h-screen bg-background text-foreground flex flex-col relative overflow-x-hidden">
-        {/* Background ambient glow — deep navy blue */}
-        <div className="fixed inset-0 z-[-1] pointer-events-none">
-          <div className="absolute top-[-5%] left-[-5%] w-[50%] h-[55%] rounded-full bg-blue-600/12 blur-[180px] animate-pulse-slow"></div>
-          <div className="absolute top-[30%] right-[-8%] w-[42%] h-[42%] rounded-full bg-emerald-600/8 blur-[160px]"></div>
-          <div className="absolute bottom-[-5%] left-[15%] w-[60%] h-[40%] rounded-full bg-indigo-600/8 blur-[200px]"></div>
-        </div>
-
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         <Header />
-        <main className="flex-grow pt-16">
+        <main id="main" tabIndex={-1} className="outline-none">
           {children}
         </main>
         <Footer />

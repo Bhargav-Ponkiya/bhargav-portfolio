@@ -1,190 +1,95 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { ExternalLink, Code2, Sparkles, Terminal } from "lucide-react";
-import { GithubIcon } from "./Icons";
-import Link from "next/link";
-
-interface Project {
-  title: string;
-  subtitle: string;
-  tagline: string;
-  description: string;
-  tech: string[];
-  liveLink?: string;
-  githubLink: string;
-  accentGlow: string;
-  badgeColor: string;
-}
-
-const projects: Project[] = [
-  {
-    title: "NovaTel",
-    subtitle: "Real-Time AI Voice Agent",
-    tagline: "~1.3s Perceived Latency • Self-Healing Prompt Loop",
-    description: "A real-time AI voice agent for telecom billing support built with Deepgram STT, Gemini LLM, and Deepgram Aura TTS over LiveKit WebRTC with Socket.IO. Features an autonomous self-healing prompt loop: post-call QA evaluates the call; scores below 90 trigger a meta-prompt generating surgical prompt patches stored in MongoDB and auto-loaded for the next call.",
-    tech: ["Node.js", "React", "TypeScript", "LiveKit", "WebRTC", "Deepgram STT/TTS", "Gemini API", "MongoDB"],
-    liveLink: "https://voice-agent-bhargavp.vercel.app",
-    githubLink: "https://github.com/Bhargav-Ponkiya/voice_agent",
-    accentGlow: "from-emerald-500/20 via-cyan-500/10 to-transparent",
-    badgeColor: "text-emerald-400 border-emerald-500/20 bg-emerald-500/10"
-  },
-  {
-    title: "Enterprise AI Agent (HITL)",
-    subtitle: "Autonomous Support Pipeline",
-    tagline: "Cryptographic Human-in-the-Loop Governance",
-    description: "A self-hosted, zero-API-cost AI orchestration pipeline built in n8n. Automates high-risk Tier-2 customer support actions (refunds, discounts) using local LLMs while strictly enforcing a cryptographic HMAC-signed Human-in-the-Loop (HITL) approval gate to prevent unauthorized financial transactions or AI hallucinations.",
-    tech: ["n8n", "Local LLMs", "HMAC Auth", "Webhooks", "HITL Governance", "Docker", "REST APIs"],
-    githubLink: "https://github.com/Bhargav-Ponkiya/n8n-hitl-ai-agent",
-    accentGlow: "from-amber-500/20 via-rose-500/10 to-transparent",
-    badgeColor: "text-amber-400 border-amber-500/20 bg-amber-500/10"
-  },
-  {
-    title: "SkillBridge",
-    subtitle: "AI Skill Exchange Platform",
-    tagline: "Gemini pgvector Semantic Matching • $0/mo Deploy",
-    description: "Peer-to-peer skill-trading platform designed with a modular NestJS monolith backend featuring GraphQL subscriptions, Google OAuth, and cursor-based pagination. Features semantic skill matching via Gemini text-embedding-004 + pgvector cosine similarity, real-time chats over WebSockets + Redis pub/sub, and async queues via RabbitMQ.",
-    tech: ["NestJS", "Next.js", "GraphQL", "PostgreSQL", "pgvector", "Redis", "RabbitMQ", "Gemini API"],
-    liveLink: "https://skill-bridge-bhargavp.vercel.app/",
-    githubLink: "https://github.com/Bhargav-Ponkiya/Skill-Bridge",
-    accentGlow: "from-cyan-500/20 via-blue-500/10 to-transparent",
-    badgeColor: "text-cyan-400 border-cyan-500/20 bg-cyan-500/10"
-  },
-  {
-    title: "PulseBoard",
-    subtitle: "Developer Observability Platform",
-    tagline: "4-Service Microservices Monorepo • Automated SRE",
-    description: "An open-source Datadog alternative correlating downtime with GitHub commits and error logs, automatically generating root-cause incident reports via Gemini Flash. Built as a 4-service NestJS microservices monorepo over RabbitMQ with semantic log search via MongoDB Atlas Vector Search (HNSW) and Redis SETNX alert debouncing.",
-    tech: ["NestJS Microservices", "Next.js", "MongoDB", "PostgreSQL", "Redis", "RabbitMQ", "SSE", "Gemini API"],
-    liveLink: "https://pulse-board-bhargavp.vercel.app/",
-    githubLink: "https://github.com/Bhargav-Ponkiya/PulseBoard",
-    accentGlow: "from-indigo-500/20 via-purple-500/10 to-transparent",
-    badgeColor: "text-indigo-400 border-indigo-500/20 bg-indigo-500/10"
-  }
-];
+import Image from "next/image";
+import { projects } from "@/content/projects";
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-24 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-mono mb-4">
-            <Terminal className="w-3.5 h-3.5" />
-            <span>Real-World Systems &amp; Code</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4">
-            Featured Projects &amp; Architectures
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-500 mx-auto rounded-full mb-6"></div>
-          <p className="text-gray-400 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">
-            Full-stack architectures demonstrating real-time voice transport, self-healing LLM pipelines, cryptographic safety, and distributed queues.
-          </p>
-        </motion.div>
+    <section id="work" className="section" aria-labelledby="work-title">
+      <div className="wrap">
+        <h2 id="work-title" className="section-title">
+          Open them yourself
+        </h2>
+        <p className="mt-4 max-w-2xl text-lg text-soft">
+          My own projects, from the idea to the hosting. No account needed, and the code
+          is public.
+        </p>
 
-        {/* 2x2 Bento Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {projects.map((project, idx) => (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="glass-card p-7 sm:p-9 rounded-2xl relative flex flex-col justify-between overflow-hidden border border-white/10 group"
+        {projects.map((p) => (
+          <article
+            key={p.id}
+            id={p.id}
+            aria-labelledby={`${p.id}-title`}
+            className="mt-16 lg:mt-24"
+          >
+            <a
+              href={p.live}
+              target="_blank"
+              rel="noopener"
+              tabIndex={-1}
+              aria-hidden="true"
+              className={`panel-${p.id} block overflow-hidden rounded-xl px-4 pt-4 sm:px-12 sm:pt-12 lg:px-20 lg:pt-16`}
             >
-              {/* Subtle Ambient Glow */}
-              <div className={`absolute top-0 left-0 right-0 h-32 bg-gradient-to-b ${project.accentGlow} pointer-events-none opacity-40 group-hover:opacity-75 transition-opacity`}></div>
+              <Image
+                src={p.image.full}
+                alt={p.image.alt}
+                sizes="(min-width: 82rem) 1070px, 85vw"
+                className="hidden w-full rounded-t-lg sm:block"
+              />
+              <Image
+                src={p.image.small}
+                alt={p.image.alt}
+                sizes="90vw"
+                className="w-full rounded-t-lg sm:hidden"
+              />
+            </a>
 
-              <div className="relative z-10">
-                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                  <span className={`text-xs font-mono px-3 py-1 rounded-full border ${project.badgeColor}`}>
-                    {project.tagline}
-                  </span>
-                </div>
-
-                <h3 className="text-2xl sm:text-3xl font-bold text-white mb-1">
-                  {project.title}
+            <div className="mt-8 grid gap-x-16 gap-y-8 lg:grid-cols-2">
+              <div>
+                <h3 id={`${p.id}-title`} className="text-3xl sm:text-4xl">
+                  {p.name}
                 </h3>
-                <h4 className="text-sm font-semibold text-emerald-400 mb-4">
-                  {project.subtitle}
-                </h4>
-                
-                <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-6">
-                  {project.description}
-                </p>
-
-                {/* Tech Badges */}
-                <div className="flex flex-wrap gap-2 mb-8">
-                  {project.tech.map((tech) => (
-                    <span 
-                      key={tech} 
-                      className="px-2.5 py-1 text-xs font-mono text-gray-300 bg-white/[0.03] rounded-md border border-white/[0.07]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+                <p className="mt-3 text-xl font-semibold leading-snug">{p.audience}</p>
+                <p className="mt-4 max-w-xl text-soft">{p.description}</p>
+                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                  <a href={p.live} target="_blank" rel="noopener" className="button button-solid">
+                    Open {p.name}
+                  </a>
+                  <a href={p.code} target="_blank" rel="noopener" className="link py-2">
+                    {p.name} code on GitHub
+                  </a>
                 </div>
-              </div>
-
-              {/* CTAs */}
-              <div className="relative z-10 flex flex-col sm:flex-row items-center gap-3 pt-4 border-t border-white/[0.07]">
-                {project.liveLink ? (
-                  <>
-                    <Link 
-                      href={project.liveLink}
-                      target="_blank"
-                      className="inline-flex items-center justify-center w-full sm:w-1/2 py-3 px-4 bg-emerald-400 hover:bg-emerald-300 text-black text-sm font-bold rounded-xl transition-all shadow-[0_0_20px_rgba(16,185,129,0.3)] hover:shadow-[0_0_25px_rgba(16,185,129,0.5)]"
-                    >
-                      <span>View Live Demo</span>
-                      <ExternalLink className="w-4 h-4 ml-2" />
-                    </Link>
-                    
-                    <Link 
-                      href={project.githubLink}
-                      target="_blank"
-                      className="inline-flex items-center justify-center w-full sm:w-1/2 py-3 px-4 bg-white/[0.04] hover:bg-white/[0.08] text-white text-sm font-semibold rounded-xl transition-all border border-white/10 hover:border-white/20"
-                    >
-                      <GithubIcon className="w-4 h-4 mr-2" />
-                      <span>View Repository</span>
-                    </Link>
-                  </>
-                ) : (
-                  <Link 
-                    href={project.githubLink}
-                    target="_blank"
-                    className="inline-flex items-center justify-center w-full py-3 px-4 bg-gradient-to-r from-amber-400 to-rose-400 hover:from-amber-300 hover:to-rose-300 text-black text-sm font-bold rounded-xl transition-all shadow-[0_0_20px_rgba(245,158,11,0.3)] hover:shadow-[0_0_30px_rgba(245,158,11,0.5)]"
-                  >
-                    <GithubIcon className="w-4 h-4 mr-2" />
-                    <span>View Repository &amp; Architecture</span>
-                    <ExternalLink className="w-4 h-4 ml-2" />
-                  </Link>
+                {p.coldStart && (
+                  <p className="mt-3 text-[0.9375rem] text-soft">{p.coldStart}</p>
                 )}
               </div>
-            </motion.div>
-          ))}
-        </div>
 
-        {/* Render cold-start notice */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="mt-6 text-center"
-        >
-          <p className="inline-flex items-center gap-2 text-xs font-mono text-slate-500 bg-white/[0.02] border border-white/[0.05] px-4 py-2 rounded-full">
-            <Sparkles className="w-3.5 h-3.5 text-amber-400/70 flex-shrink-0" />
-            Live backends hosted on Render free tier — may take 20–30s to cold-start on first load.
-          </p>
-        </motion.div>
+              <div>
+                <dl>
+                  {p.results.map((r) => (
+                    <div
+                      key={r.label}
+                      className="grid grid-cols-[7.5rem_1fr] items-baseline gap-4 border-t border-line py-3 sm:grid-cols-[10rem_1fr]"
+                    >
+                      <dt className="col-start-2 row-start-1">{r.label}</dt>
+                      <dd className="col-start-1 row-start-1 whitespace-nowrap text-2xl font-bold tracking-tight sm:text-3xl">
+                        {r.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="space-y-2 border-t border-line pt-4 text-[0.9375rem] text-soft">
+                  <p>
+                    {p.source.text}{" "}
+                    <a href={p.source.url} target="_blank" rel="noopener" className="link inline-block py-1.5 text-ink">
+                      How it was measured
+                    </a>
+                  </p>
+                  <p>{p.limit}</p>
+                  <p>Built with {p.stack}.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
 
       </div>
     </section>

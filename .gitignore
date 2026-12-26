@@ -38,4 +38,12 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# latex
+*.aux
+*.log
+*.out
 next-env.d.ts
+
+# local planning & review prompts (never push to public repo)
+/.prompts/
