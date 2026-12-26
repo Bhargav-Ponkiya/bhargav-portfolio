@@ -210,7 +210,7 @@ export function create(canvas: HTMLCanvasElement): Scene3D {
       spot(p.home, parts.slice(0, i).map((o) => o.home));
       p.state = "ground";
       p.age = -i * 0.13;
-      p.fall = 9;
+      p.fall = 0.7;
       scene.add(p.group);
     });
     clock = 0;
@@ -402,7 +402,7 @@ export function create(canvas: HTMLCanvasElement): Scene3D {
             lost.group.getWorldPosition(lost.from);
             scene.add(lost.group);
             lost.state = "ground";
-            lost.age = 0;
+            lost.age = 0.3 * 0.75;
             lost.fall = lost.from.y;
             spot(lost.home, parts.filter((o) => o !== lost).map((o) => o.home));
             report();
@@ -418,12 +418,12 @@ export function create(canvas: HTMLCanvasElement): Scene3D {
         const at = height;
         if (p.state !== "ground") height += STEP;
         if (p.state === "ground") {
-          // Drops from above and bounces once.
+          // Pops up, drops and bounces once.
           const k = clamp(p.age / 0.75, 0, 1);
           const drop = k < 0.6 ? 1 - (k / 0.6) ** 2 : 0.12 * (1 - ((k - 0.8) / 0.2) ** 2);
           p.group.position.set(p.home.x, 0.42 + Math.max(0, drop) * p.fall + 0.06 * Math.sin(t * 2 + i), p.home.z);
           p.group.rotation.set(0, t * 0.6 + i, 0);
-          p.group.scale.setScalar(p.age < 0 ? 0.001 : 1);
+          p.group.scale.setScalar(clamp(p.age / 0.3, 0.001, 1));
           if (p.age > 0.7 && flight < 0 && flat(p.home, ball.position) < REACH) {
             p.state = "flying";
             p.age = 0;
