@@ -2,7 +2,7 @@
 
 The portfolio of Bhargav Ponkiya: https://bhargav-ponkiya-dev.vercel.app
 
-One page that lets a visitor try four products in small samples, then open the real ones. Built with Next.js, TypeScript and Tailwind CSS.
+One page for employers and clients: experience, tech stack, four personal projects and a way to talk. Built with Next.js, TypeScript and Tailwind CSS.
 
 ## Run it
 
@@ -18,12 +18,12 @@ No environment variables.
 
 | File | What |
 |---|---|
-| `src/content/projects.ts` | Projects: text, measured results with their source and date, links, pictures |
-| `src/content/experience.ts` | Jobs and skills. Keep in step with `resume.tex` |
-| `src/components/Scenes.tsx` | The interactive samples on the first screen. Saved text, no server calls |
+| `src/content/projects.ts` | Projects: text, measured results with a link to the method, pictures |
+| `src/content/experience.ts` | Jobs, the timeline dates and the tech stack. Keep in step with `resume.tex` |
+| `src/components/Timeline.tsx` | The career timeline, drawn to scale from the real dates |
 | `src/components/WakeServers.tsx` | Wakes the two free demo servers when a visitor starts reading |
 | `resume.tex`, `resume.cls` | The CV. Run `pdflatex resume.tex` twice and copy the PDF to `public/Bhargav-Ponkiya-CV.pdf` |
 
 ## Add a project
 
-Add an entry to `src/content/projects.ts`, two pictures to `src/assets` and a `.panel-<id>` colour to `globals.css`. To show it on the first screen, add a scene with the same id and list it in `Hero.tsx`.
+Add an entry to `src/content/projects.ts`, a picture to `src/assets` and a `.panel-<id>` colour to `globals.css`.

@@ -6,8 +6,9 @@ import { profile } from "@/content/profile";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
-  { name: "Work", href: "#work" },
   { name: "Experience", href: "#experience" },
+  { name: "Tech stack", href: "#stack" },
+  { name: "Projects", href: "#projects" },
   { name: "GitHub", href: profile.github },
   { name: "LinkedIn", href: profile.linkedin },
 ];
@@ -34,19 +35,19 @@ export default function Header() {
           {profile.name}
         </a>
         <div className="flex items-center gap-1 sm:gap-2">
-          <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
             {links.map((l) => (
               <a
                 key={l.name}
                 href={l.href}
                 {...external(l.href)}
-                className="rounded-md px-3 py-2 font-medium hover:bg-tint"
+                className="whitespace-nowrap rounded-md px-2.5 lg:px-3 py-2 font-medium hover:bg-tint"
               >
                 {l.name}
               </a>
             ))}
           </nav>
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <ThemeToggle />
           </div>
           <a href="#contact" className="button button-solid min-h-11 px-4 py-1.5">
@@ -58,7 +59,7 @@ export default function Header() {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="menu"
-            className="grid h-11 w-11 place-items-center rounded-md hover:bg-tint md:hidden"
+            className="grid h-11 w-11 place-items-center rounded-md hover:bg-tint lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -68,7 +69,7 @@ export default function Header() {
         id="menu"
         aria-label="Mobile"
         hidden={!open}
-        className="border-t border-line bg-page md:hidden"
+        className="border-t border-line bg-page lg:hidden"
       >
         <ul className="wrap py-2">
           {links.map((l) => (

@@ -22,9 +22,9 @@ const jetbrainsMono = localFont({
   preload: false,
 });
 
-const title = `${profile.name} | AI products that show their work`;
+const title = `${profile.name} | Tech lead and full-stack engineer`;
 const description =
-  "Tech lead and full-stack engineer. Try four live products: a 3D sunlight explorer, a voice agent, an incident finder and a refund desk.";
+  "Backend, real-time voice AI, cloud and web apps in TypeScript, Node.js, NestJS, Next.js, PostgreSQL and AWS. More than four years of experience.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.site),
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: `I build AI products that show their work. ${profile.name}`,
+        alt: `I build the backend, the AI and the app. ${profile.name}, tech lead and full-stack engineer`,
       },
     ],
   },
