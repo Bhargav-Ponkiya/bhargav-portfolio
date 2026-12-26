@@ -2,7 +2,7 @@
 
 The portfolio of Bhargav Ponkiya: https://bhargav-ponkiya-dev.vercel.app
 
-One page that lets a visitor try three AI products in small samples, then open the real ones. Built with Next.js, TypeScript and Tailwind CSS.
+One page that lets a visitor try four products in small samples, then open the real ones. Built with Next.js, TypeScript and Tailwind CSS.
 
 ## Run it
 

@@ -23,6 +23,7 @@
   --lime: #cdf265;
   --night: #0b0c0c;
   --yellow: #ffc92b;
+  --sky: #b7d3e6;
   --red: #d8281c;
 }
 
@@ -174,6 +175,10 @@ mark {
   gap: 1.25rem;
   padding: 1.75rem 1.25rem 2rem;
   color: #101211;
+}
+
+.panel-storeysun {
+  background: var(--sky);
 }
 
 .panel-debrief {

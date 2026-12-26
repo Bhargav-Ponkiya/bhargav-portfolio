@@ -24,7 +24,7 @@ const jetbrainsMono = localFont({
 
 const title = `${profile.name} | AI products that show their work`;
 const description =
-  "Tech lead and full-stack engineer. Try three live AI products: a voice agent, an incident finder and a refund desk.";
+  "Tech lead and full-stack engineer. Try four live products: a 3D sunlight explorer, a voice agent, an incident finder and a refund desk.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.site),

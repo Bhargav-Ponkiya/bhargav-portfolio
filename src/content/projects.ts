@@ -3,6 +3,8 @@ import debrief from "@/assets/debrief.png";
 import debriefSmall from "@/assets/debrief-small.png";
 import pulseboard from "@/assets/pulseboard.png";
 import pulseboardSmall from "@/assets/pulseboard-small.png";
+import storeysun from "@/assets/storeysun.png";
+import storeysunSmall from "@/assets/storeysun-small.png";
 import tillpause from "@/assets/tillpause.png";
 import tillpauseSmall from "@/assets/tillpause-small.png";
 
@@ -32,6 +34,32 @@ const COLD_START = "Free hosting: if it’s asleep, it takes 30 to 90 seconds to
 // on the first screen too, add a scene with the same id in Scenes.tsx and a
 // `.panel-<id>` colour in globals.css.
 export const projects: Project[] = [
+  {
+    id: "storeysun",
+    name: "Storeysun",
+    promise: "See the sun in a flat before you choose it.",
+    audience: "For people choosing a home, and the studios and developers who sell them.",
+    description:
+      "A floor plan doesn’t say how much sun a home gets. Turn a building in 3D, open any flat and watch the light cross its rooms at any hour of any day. Search in a sentence, and change the filters it finds. Or check your own window: pick your city, direction and floor.",
+    results: [
+      { value: "0.008°", label: "largest gap from NASA’s sun positions" },
+      { value: "28 of 30", label: "test searches turned into exactly the right filters by the AI" },
+      { value: "0 of 40", label: "test searches showed a flat that doesn’t exist" },
+    ],
+    source: {
+      text: "Sun: 56 positions in 8 cities. Search: the live AI, first 23 of 30, then 28 after I improved its instructions, and 9 of 10 other searches. All 26 Dec 2026.",
+      url: "https://github.com/Bhargav-Ponkiya/storeysun#measured",
+    },
+    limit: "The buildings, flats and prices are invented. It counts direct sun under a clear sky. The 3D missed its speed targets on a slowed-down laptop, and a real phone hasn’t been measured yet.",
+    stack: "TypeScript, React, Three.js, Hono, Cloudflare Workers, D1, Workers AI",
+    live: "https://storeysun.bhargavp.workers.dev",
+    code: "https://github.com/Bhargav-Ponkiya/storeysun",
+    image: {
+      full: storeysun,
+      small: storeysunSmall,
+      alt: "A flat in Storeysun, seen from above. Afternoon light falls across the living room and three bedrooms, next to a chart of its hours of sun in each month.",
+    },
+  },
   {
     id: "debrief",
     name: "Debrief",
@@ -135,7 +163,7 @@ export const checks = [
   },
   {
     claim: "Every push is tested",
-    detail: "All three projects run their checks automatically, and the history is public.",
+    detail: "All four projects run their checks automatically, and the history is public.",
     link: "See the test runs",
     url: "https://github.com/Bhargav-Ponkiya/PulseBoard/actions",
   },

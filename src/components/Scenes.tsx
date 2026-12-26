@@ -1,10 +1,61 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
+import sun8 from "@/assets/storeysun-8.webp";
+import sun12 from "@/assets/storeysun-12.webp";
+import sun17 from "@/assets/storeysun-17.webp";
+import sun21 from "@/assets/storeysun-21.webp";
 
-// Three small samples of what each product does. The text comes from real runs
+// Small samples of what each product does. The text comes from real runs
 // (Debrief call and Tillpause recordings) and from PulseBoard's sample shop and
-// public benchmark. Nothing here calls a server.
+// public benchmark. The building pictures are from Storeysun. Nothing here calls a server.
+
+const hours = [
+  { time: "08:00", image: sun8, text: "Early sun, but this side is still in shade." },
+  { time: "12:00", image: sun12, text: "The sun is high, and the balconies shade the windows." },
+  { time: "17:00", image: sun17, text: "Evening sun reaches all but the lowest floors." },
+  { time: "21:00", image: sun21, text: "The sun has set, and the lights are on." },
+];
+
+function StoreysunScene() {
+  const [now, setNow] = useState(2);
+  return (
+    <>
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Pick an hour">
+        {hours.map((h, i) => (
+          <button
+            key={h.time}
+            className="choice"
+            aria-pressed={i === now}
+            onClick={() => setNow(i)}
+          >
+            {h.time}
+          </button>
+        ))}
+      </div>
+      <div className="relative min-h-64 flex-1 overflow-hidden rounded-lg sm:min-h-80">
+        {hours.map((h, i) => (
+          <Image
+            key={h.time}
+            src={h.image}
+            alt=""
+            fill
+            sizes="(min-width: 64rem) 45vw, 90vw"
+            preload={i === 2}
+            loading={i === 2 ? undefined : "eager"}
+            fetchPriority={i === 2 ? undefined : "low"}
+            className="object-cover object-[45%_10%] transition-opacity duration-700 motion-reduce:transition-none"
+            style={{ opacity: i === now ? 1 : 0 }}
+          />
+        ))}
+      </div>
+      <p aria-live="polite" className="text-lg font-semibold leading-snug">
+        {hours[now].text} <span className="font-normal">21 March, Lisbon.</span>
+      </p>
+    </>
+  );
+}
 
 function DebriefScene() {
   const [found, setFound] = useState(true);
@@ -162,6 +213,7 @@ function TillpauseScene() {
 }
 
 export const scenes: Record<string, () => React.ReactNode> = {
+  storeysun: StoreysunScene,
   debrief: DebriefScene,
   pulseboard: PulseBoardScene,
   tillpause: TillpauseScene,

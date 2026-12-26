@@ -4,7 +4,7 @@ import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import Scene from "./Scenes";
 
-const FEATURED = ["debrief", "pulseboard", "tillpause"];
+const FEATURED = ["storeysun", "debrief", "pulseboard", "tillpause"];
 
 export default function Hero() {
   const featured = projects.filter((p) => FEATURED.includes(p.id));
@@ -41,11 +41,11 @@ export default function Hero() {
           </div>
         </div>
         <p className="mt-6 text-[0.9375rem] text-soft">
-          Press the buttons below. They are samples with saved answers.
+          Press the buttons below. They are samples with saved pictures and answers.
         </p>
       </div>
 
-      <div className="grid lg:grid-cols-3">
+      <div className="grid lg:grid-cols-2">
         {featured.map((project) => (
           <div key={project.id} className={`panel panel-${project.id}`}>
             <div>
