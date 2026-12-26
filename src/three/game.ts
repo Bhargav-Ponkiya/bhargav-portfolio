@@ -435,7 +435,7 @@ export function create(canvas: HTMLCanvasElement): Scene3D {
           const e = k * k * (3 - 2 * k);
           v.copy(pad.position).setY(0.16 + at);
           p.group.position.lerpVectors(p.from, v, e);
-          p.group.position.y += Math.sin(k * Math.PI) * 2.4;
+          p.group.position.y += Math.sin(k * Math.PI) * 0.9;
           p.group.rotation.set(0, (1 - e) * 9, 0);
           if (k === 1) {
             p.state = "mounted";
