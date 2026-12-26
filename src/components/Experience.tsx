@@ -24,7 +24,7 @@ export default function Experience() {
             <article
               key={job.id}
               id={job.id}
-              className="grid gap-x-16 gap-y-5 border-t border-line py-9 lg:grid-cols-[1fr_2.2fr]"
+              className="rise grid gap-x-16 gap-y-5 border-t border-line py-9 lg:grid-cols-[1fr_2.2fr]"
             >
               <div>
                 <h3 className="text-2xl">{job.company}</h3>

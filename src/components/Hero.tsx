@@ -1,14 +1,15 @@
 import Image from "next/image";
-import portrait from "@/assets/profile.jpg";
+import poster from "@/assets/hero-poster.webp";
 import { profile } from "@/content/profile";
+import Scene from "./Scene";
 import Timeline from "./Timeline";
 
 export default function Hero() {
   return (
-    <section aria-labelledby="intro" className="wrap pt-10 pb-16 lg:pt-14 lg:pb-20">
-      <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_19rem] lg:items-center">
+    <section aria-labelledby="intro" className="wrap pt-6 pb-16 lg:pt-4 lg:pb-20">
+      <div className="grid gap-x-8 gap-y-4 lg:grid-cols-[1.35fr_1fr] lg:items-center">
         <div>
-          <h1 id="intro" className="text-[clamp(2.6rem,6.3vw,5.4rem)] leading-[0.98]">
+          <h1 id="intro" className="text-[clamp(2.6rem,5.4vw,4.9rem)] leading-[0.98]">
             I build the whole product, from idea to launch.
           </h1>
           <p className="mt-6 max-w-2xl text-xl leading-snug">
@@ -28,13 +29,15 @@ export default function Hero() {
             </a>
           </div>
         </div>
-        <Image
-          src={portrait}
-          alt="Bhargav Ponkiya"
-          sizes="(min-width: 64rem) 304px, 160px"
-          preload
-          className="order-first aspect-square w-32 rounded-xl object-cover sm:w-40 lg:order-none lg:w-full"
-        />
+        <Scene name="hero" className="hero-scene">
+          <Image
+            src={poster}
+            alt="Bhargav Ponkiya, on top of the layers of a product: frontend, backend, AI and voice, database, cloud"
+            sizes="(min-width: 64rem) 520px, 90vw"
+            preload
+            className="h-full w-full object-contain"
+          />
+        </Scene>
       </div>
       <Timeline />
     </section>

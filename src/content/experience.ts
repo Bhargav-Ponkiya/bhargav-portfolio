@@ -26,16 +26,16 @@ export const jobs: Job[] = [
     role: "Tech Lead",
     dates: "Jul 2026 – Present",
     short: ["GRAIXL", "Since Jul 2026"],
-    place: "Remote, European AI startup",
+    place: "Remote, AI startup",
     start: 50.5,
     months: 5.5,
     points: [
       "Lead the architecture, the AI features and the production releases of web apps and real-time voice services.",
-      "Built **an API that lets AI assistants work inside the product**, using the Model Context Protocol (MCP) with standard authentication.",
-      "Designed a **multilingual voice pipeline that talks in real time**, from the caller’s microphone to the model and back.",
-      "Moved slow work out of the request path and into RabbitMQ queues, so users don’t wait for it.",
-      "**Cut the AWS bill by about $220 a month**: a month of server data justified a smaller machine, and unused ones went.",
-      "Connected the product to the Odoo and Recruitee hiring systems, and ran technical walkthroughs for international client teams.",
+      "Built **APIs that let AI assistants work with the product**, using the Model Context Protocol (MCP).",
+      "Designed **multilingual voice features that talk in real time**.",
+      "Moved slow work into background queues, so users don’t wait for it.",
+      "**Lowered the cloud bill** by matching the servers to their real use.",
+      "Connected the product to other business systems, and ran technical walkthroughs for international clients.",
     ],
     tools: "OpenAI Realtime, ElevenLabs, Deepgram, LiveKit, MCP, RabbitMQ, AWS (EC2, S3, CloudFront, CloudWatch), GitHub Actions",
   },
@@ -52,21 +52,21 @@ export const jobs: Job[] = [
     products: [
       {
         name: "Sway Me Good",
-        text: "Built two services in **a platform with 25+ microservices**: loyalty, and an AI score for how authentic a campaign is, run on a schedule with AWS Lambda and DynamoDB. Designed typed APIs for the analytics dashboards.",
+        text: "Backend services, AI scoring and dashboard APIs for **an influencer marketing platform**.",
         url: "https://swaymegood.com/",
       },
       {
-        name: "VERSYS",
-        text: "Built a compliance portal and **a pipeline that drafts safety documents with Claude**, turns them into PDFs and stores them on S3.",
+        name: "Compliance platform",
+        text: "A web portal, and **AI that drafts documents** and turns them into PDFs.",
       },
       {
         name: "SignPe",
-        text: "Role-based access control for a payments backend.",
+        text: "Backend work for a payments product.",
         url: "https://signpe.com/",
       },
       {
         name: "Spinoto",
-        text: "Landing page and admin panel for a mechanic booking platform.",
+        text: "Website and admin panel for a mechanic booking platform.",
         url: "https://spinoto.com",
       },
     ],
@@ -82,7 +82,7 @@ export const jobs: Job[] = [
     start: 7,
     months: 38,
     points: [
-      "Built and maintained, for three years, the internal web apps **that QA teams used every day** to run their automation.",
+      "Built and maintained, for three years, the internal web apps **that other teams used every day**.",
       "Made the database faster with connection pooling and tuned queries.",
       "Moved heavy calculations to worker threads, then load-tested the APIs with JMeter to find and fix the slow points.",
       "Added live progress and activity feeds for running scripts with Socket.io.",
@@ -102,7 +102,7 @@ export const jobs: Job[] = [
     products: [
       {
         name: "Dausto",
-        text: "Built the storefront, admin panel and API modules of an online shop, with one-time-password login and automatic order messages.",
+        text: "Storefront, admin panel and API modules of an online shop.",
         url: "https://dausto.com",
       },
     ],
@@ -120,12 +120,12 @@ export const stack = [
   {
     layer: "Backend",
     tools: "Node.js, NestJS, Express, REST, GraphQL, tRPC, WebSockets, MCP",
-    used: "An API for AI assistants at GRAIXL, typed APIs and access control at Upsquare",
+    used: "APIs for AI assistants at GRAIXL, typed APIs at Upsquare",
   },
   {
     layer: "AI and voice",
     tools: "OpenAI Realtime, Claude, Gemini, RAG, LiveKit (WebRTC), Deepgram, ElevenLabs",
-    used: "Multilingual voice at GRAIXL, document drafting and content scoring at Upsquare",
+    used: "Multilingual voice at GRAIXL, AI document drafting at Upsquare",
   },
   {
     layer: "Background work",
@@ -140,7 +140,7 @@ export const stack = [
   {
     layer: "Cloud and delivery",
     tools: "AWS (EC2, S3, CloudFront, CloudWatch), Docker, GitHub Actions, Vercel, Render, Cloudflare",
-    used: "Servers, releases and costs at GRAIXL, every project below",
+    used: "Servers and releases at GRAIXL, every project below",
   },
   {
     layer: "Testing and docs",

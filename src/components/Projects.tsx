@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Tilt from "./Tilt";
 import { projects } from "@/content/projects";
 
 export default function Projects() {
@@ -9,13 +10,14 @@ export default function Projects() {
           Personal projects
         </h2>
         <p className="mt-4 max-w-2xl text-lg text-soft">
-          Built on my own, from the idea to the hosting. All are live, need no account, and
-          the code is public.
+          Built on my own, from the idea to the hosting. You can try all four online without
+          an account, and the code is public.
         </p>
 
         <div className="mt-10 grid gap-x-10 gap-y-14 md:grid-cols-2">
           {projects.map((p) => (
-            <article key={p.id} aria-labelledby={`${p.id}-title`}>
+            <article key={p.id} className="rise" aria-labelledby={`${p.id}-title`}>
+              <Tilt>
               <a
                 href={p.live}
                 target="_blank"
@@ -31,6 +33,7 @@ export default function Projects() {
                   className="w-full rounded-t-md"
                 />
               </a>
+              </Tilt>
               <h3 id={`${p.id}-title`} className="mt-5 text-2xl sm:text-3xl">
                 {p.name}
               </h3>

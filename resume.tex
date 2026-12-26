@@ -5,15 +5,15 @@
 \begin{document}
 
 \cvheader{Bhargav Ponkiya}{Tech Lead and Full-Stack Engineer}
-  {\weblink{mailto:bhargavponkiya7@gmail.com}{bhargavponkiya7@gmail.com}\enspace|\enspace +91 99791 66390\enspace|\enspace Ahmedabad, India}
-  {\weblink{https://bhargav-ponkiya-dev.vercel.app}{bhargav-ponkiya-dev.vercel.app}\enspace|\enspace\weblink{https://www.linkedin.com/in/bhargav-p-a0ab5a200/}{linkedin.com/in/bhargav-p-a0ab5a200}\enspace|\enspace\weblink{https://github.com/Bhargav-Ponkiya}{github.com/Bhargav-Ponkiya}}
+  {\weblink{mailto:bhargavponkiya7@gmail.com}{bhargavponkiya7@gmail.com}\\[2pt]+91 99791 66390, Ahmedabad, India}
+  {\weblink{https://bhargav-ponkiya-dev.vercel.app}{Portfolio}\quad\weblink{https://www.linkedin.com/in/bhargav-p-a0ab5a200/}{LinkedIn}\quad\weblink{https://github.com/Bhargav-Ponkiya}{GitHub}}
 
 \cvsection{Summary}
-Tech lead and full-stack engineer with 4+ years of experience. Builds whole web products and owns them from the first design to the live system: frontend, backend, database, AI and voice features, testing, documentation and deployment. Recent work: a multilingual real-time voice pipeline, an API that lets AI assistants use the product, and an AWS bill cut by about \$220 a month.
+Tech lead and full-stack engineer with 4+ years of experience. Builds whole web products and owns them from the first design to the live system: frontend, backend, database, AI and voice features, testing, documentation and deployment. Recent work: multilingual real-time voice features, APIs that let AI assistants use a product, and lower cloud costs.
 
 \cvsection{Skills}
 \skill{Languages}{TypeScript, JavaScript, SQL, Python (basics)}
-\skill{Backend}{Node.js, NestJS, Express.js, REST APIs, GraphQL, tRPC, WebSockets, microservices, RabbitMQ}
+\skill{Backend}{Node.js, NestJS, Express.js, REST APIs, GraphQL, tRPC, WebSockets, RabbitMQ}
 \skill{Frontend}{React.js, Next.js, Redux, React Query, Tailwind CSS, Three.js}
 \skill{Databases}{PostgreSQL, MySQL, MongoDB, DynamoDB, Redis, pgvector}
 \skill{AI and voice}{MCP, OpenAI Realtime, Claude, Gemini, RAG, LiveKit (WebRTC), Deepgram, ElevenLabs}
@@ -25,32 +25,29 @@ Tech lead and full-stack engineer with 4+ years of experience. Builds whole web 
 \job{GRAIXL}{Tech Lead, Remote}{Jul 2026 -- Present}
 \begin{itemize}
   \item Lead the architecture, AI features and production releases of web apps and real-time voice services.
-  \item Built an API that lets AI assistants such as Claude Code work inside the product, using the Model Context Protocol (MCP) with standard authentication.
-  \item Designed a multilingual real-time voice pipeline with OpenAI Realtime, Deepgram, ElevenLabs and LiveKit.
-  \item Moved slow work out of the request path into RabbitMQ queues, so that users don't wait for it.
-  \item Cut the AWS bill by about \$220 a month: used a month of CPU and memory data to choose a smaller EC2 server, and removed unused resources.
-  \item Added random face checks to video interviews, and prototyped video avatars with Simli and ProtoFace.
-  \item Connected the product to the Odoo and Recruitee hiring systems by API and webhooks, and ran technical walkthroughs for international client teams.
+  \item Built APIs that let AI assistants work with the product, using the Model Context Protocol (MCP).
+  \item Designed multilingual real-time voice features with OpenAI Realtime, Deepgram, ElevenLabs and LiveKit.
+  \item Moved slow work into RabbitMQ background queues, so that users don't wait for it.
+  \item Lowered the AWS bill by using CPU and memory data to choose the right server size.
+  \item Connected the product to other business systems by API and webhooks, and ran technical walkthroughs for international clients.
 \end{itemize}
 
 \job{Upsquare Technologies}{Software Engineer, Ahmedabad}{Feb 2026 -- Jul 2026}
-\product{\weblink{https://swaymegood.com/}{Sway Me Good}}{influencer marketing platform with 25+ microservices}
+\product{\weblink{https://swaymegood.com/}{Sway Me Good}}{influencer marketing platform}
 \begin{itemize}
-  \item Built the loyalty service, and an AI service that scores how authentic a campaign is (Azure OpenAI), run on a schedule with AWS Lambda and DynamoDB.
+  \item Built backend microservices and an AI scoring service (Azure OpenAI), run on a schedule with AWS Lambda and DynamoDB.
   \item Designed typed tRPC and GraphQL APIs for the analytics dashboards in an Nx monorepo.
 \end{itemize}
-\product{VERSYS}{compliance and document management}
+\product{Compliance platform}{document management}
 \begin{itemize}
-  \item Built the compliance portal, and a pipeline that drafts safety documents with Claude, turns them into PDFs with Puppeteer and stores them on S3.
-\end{itemize}
-\product{\weblink{https://signpe.com/}{SignPe} and \weblink{https://spinoto.com}{Spinoto}}{payments and mechanic booking}
-\begin{itemize}
-  \item Built role-based access control for the SignPe backend (NestJS, PostgreSQL), and Spinoto's landing page and admin panel (Next.js).
+  \item Built the web portal, and a service that drafts documents with Claude and turns them into PDFs on S3.
 \end{itemize}
 
+% Page 2 starts with a new company.
+\newpage
 \job{Meditab Software}{Programmer Analyst at a healthcare software company, Ahmedabad}{Dec 2022 -- Jan 2026}
 \begin{itemize}
-  \item Built and maintained, for three years, the internal web applications that QA teams used daily to run their automation (Node.js, Express, PostgreSQL, React).
+  \item Built and maintained, for three years, the internal web applications that other teams used every day (Node.js, Express, PostgreSQL, React).
   \item Improved database throughput with connection pooling and tuned queries.
   \item Moved heavy calculations to worker threads, and load-tested the APIs with JMeter to find and fix slow points.
   \item Added live progress and activity feeds for running scripts with Socket.io.
@@ -59,12 +56,12 @@ Tech lead and full-stack engineer with 4+ years of experience. Builds whole web 
 \job{Codient Tech}{Full-Stack Developer, Remote}{May 2022 -- Oct 2022}
 \product{\weblink{https://dausto.com}{Dausto}}{online shop}
 \begin{itemize}
-  \item Built core modules of the Next.js storefront, the React admin panel and the TypeScript, Express and MongoDB API.
-  \item Added form validation (Formik, Zod), one-time-password login and automatic order messages (MSG91).
+  \item Built core modules of the Next.js storefront, the React admin panel and the Express and MongoDB API.
+  \item Added form validation (Formik, Zod), secure login and automatic order messages.
 \end{itemize}
 
 \cvsection{Personal Projects}
-All are live, with public code and published test results. Each name opens the project.
+Each name opens a demo you can try. The code and the test results are public.
 
 \project{PulseBoard}{finds the change that broke production}{https://pulseboard-bhargavp.vercel.app}{https://github.com/Bhargav-Ponkiya/PulseBoard}
 Four NestJS services over RabbitMQ group errors into one incident, rank recent commits and write a report with evidence. In 30 scripted incidents, wrongly blamed commits fell from 10 of 10 to 0 of 10; in the other 20, it named the right commit first in half.
@@ -73,7 +70,7 @@ Four NestJS services over RabbitMQ group errors into one incident, rank recent c
 Node.js, LiveKit, Deepgram, Gemini and MongoDB. Median reply of 0.94 s at the server, 1.59 s for the caller (22 replies). No invented answers in 40 test replies to 10 questions its documents don't cover.
 
 \project{Tillpause}{AI refund desk with human approval}{https://tillpause-bhargavp.vercel.app}{https://github.com/Bhargav-Ponkiya/tillpause}
-n8n, Node.js and PostgreSQL. Plain code holds the money rules, large refunds need a signed single-use link, and every decision is logged. No refunds outside the rules in 30 test messages, 14 of them hostile.
+n8n, Node.js and PostgreSQL. Plain code holds the money rules, large refunds need a signed single-use link, and every decision is logged. No refunds outside the rules in 30 test messages, 14 of them hostile. The online demo replays recorded runs.
 
 \project{Storeysun}{3D building explorer with real sunlight}{https://storeysun.bhargavp.workers.dev}{https://github.com/Bhargav-Ponkiya/storeysun}
 React, Three.js and Cloudflare Workers. Sun positions within 0.008 degrees of NASA's; AI search got 28 of 30 test searches exactly right.
