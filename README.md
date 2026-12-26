@@ -20,6 +20,7 @@ No environment variables.
 |---|---|
 | `src/content/projects.ts` | Projects: text, measured results with a link to the method, pictures |
 | `src/content/experience.ts` | Jobs, the timeline dates and the tech stack. Keep in step with `resume.tex` |
+| `src/content/values.ts` | How I work: each value with something to check |
 | `src/components/Timeline.tsx` | The career timeline, drawn to scale from the real dates |
 | `src/components/WakeServers.tsx` | Wakes the two free demo servers when a visitor starts reading |
 | `resume.tex`, `resume.cls` | The CV. Run `pdflatex resume.tex` twice and copy the PDF to `public/Bhargav-Ponkiya-CV.pdf` |

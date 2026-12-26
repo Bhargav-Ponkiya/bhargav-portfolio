@@ -24,7 +24,7 @@ const jetbrainsMono = localFont({
 
 const title = `${profile.name} | Tech lead and full-stack engineer`;
 const description =
-  "Backend, real-time voice AI, cloud and web apps in TypeScript, Node.js, NestJS, Next.js, PostgreSQL and AWS. More than four years of experience.";
+  "I build whole web products: frontend, backend, database, AI, voice and deployment, in TypeScript, Node.js, NestJS, Next.js, PostgreSQL and AWS. More than four years of experience.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.site),
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: `I build the backend, the AI and the app. ${profile.name}, tech lead and full-stack engineer`,
+        alt: `I build the whole product, from idea to launch. ${profile.name}, tech lead and full-stack engineer`,
       },
     ],
   },

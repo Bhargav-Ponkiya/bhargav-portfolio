@@ -7,6 +7,7 @@ import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { name: "Experience", href: "#experience" },
+  { name: "How I work", href: "#how-i-work" },
   { name: "Tech stack", href: "#stack" },
   { name: "Projects", href: "#projects" },
   { name: "GitHub", href: profile.github },
@@ -41,7 +42,7 @@ export default function Header() {
                 key={l.name}
                 href={l.href}
                 {...external(l.href)}
-                className="whitespace-nowrap rounded-md px-2.5 lg:px-3 py-2 font-medium hover:bg-tint"
+                className="whitespace-nowrap rounded-md px-2.5 py-2 xl:px-3 font-medium hover:bg-tint"
               >
                 {l.name}
               </a>

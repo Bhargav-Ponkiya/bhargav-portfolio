@@ -9,12 +9,12 @@ export default function Hero() {
       <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_19rem] lg:items-center">
         <div>
           <h1 id="intro" className="text-[clamp(2.6rem,6.3vw,5.4rem)] leading-[0.98]">
-            I build the backend, the AI and the app.
+            I build the whole product, from idea to launch.
           </h1>
           <p className="mt-6 max-w-2xl text-xl leading-snug">
             I’m Bhargav Ponkiya, a tech lead and full-stack engineer in India with more than
-            four years of experience. I design APIs, real-time voice AI and cloud systems,
-            and take them from the first idea to production.
+            four years of experience. I design, build, test,
+            document and launch it all: frontend, backend, database, AI and voice.
           </p>
           <p className="mt-4 max-w-2xl text-lg text-soft">
             TypeScript, Node.js, NestJS, Next.js, React, PostgreSQL and AWS.

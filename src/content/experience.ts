@@ -113,12 +113,12 @@ export const jobs: Job[] = [
 /** The layers of a product, top to bottom, each with the place it was used. */
 export const stack = [
   {
-    layer: "Apps",
+    layer: "Frontend",
     tools: "Next.js, React, TypeScript, Tailwind CSS, Redux, React Query, Three.js",
     used: "Shop and admin panel at Codient, compliance portal at Upsquare, internal tools at Meditab",
   },
   {
-    layer: "APIs",
+    layer: "Backend",
     tools: "Node.js, NestJS, Express, REST, GraphQL, tRPC, WebSockets, MCP",
     used: "An API for AI assistants at GRAIXL, typed APIs and access control at Upsquare",
   },
@@ -141,5 +141,10 @@ export const stack = [
     layer: "Cloud and delivery",
     tools: "AWS (EC2, S3, CloudFront, CloudWatch), Docker, GitHub Actions, Vercel, Render, Cloudflare",
     used: "Servers, releases and costs at GRAIXL, every project below",
+  },
+  {
+    layer: "Testing and docs",
+    tools: "Jest, Vitest, Playwright, JMeter, manual edge-case tests, Claude Code",
+    used: "Load tests at Meditab, automated tests and written results in every project below",
   },
 ];
