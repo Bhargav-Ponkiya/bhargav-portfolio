@@ -24,6 +24,118 @@ function tick(material: THREE.Material, size: number) {
   return group;
 }
 
+/** Commitment: a robot carries block after block until the job is done. */
+function commitment(): Model {
+  const group = new THREE.Group();
+  const robot = new THREE.Group();
+  robot.position.set(-0.8, 0, -0.1);
+  const white = paint(WHITE, 0.25);
+  const black = paint(BLACK, 0.25);
+  const light = new THREE.MeshBasicMaterial({ color: LIME, toneMapped: false });
+
+  const head = new THREE.Group();
+  head.position.y = 0.78;
+  const visor = box(1.14, 0.62, 0.3, black, 0.15);
+  visor.position.z = 0.4;
+  const eyes = [-0.25, 0.25].map((x) => {
+    const eye = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.13, 8, 20), light);
+    eye.position.set(x, 0, 0.555);
+    head.add(eye);
+    return eye;
+  });
+  const mast = cylinder(0.035, 0.3, black);
+  mast.position.y = 0.62;
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.1, 24, 16), light);
+  bulb.position.y = 0.82;
+  head.add(box(1.4, 1, 0.98, white, 0.32), visor, mast, bulb);
+  for (const x of [-0.72, 0.72]) {
+    const ear = cylinder(0.2, 0.14, black);
+    ear.rotation.z = Math.PI / 2;
+    ear.position.x = x;
+    head.add(ear);
+  }
+  const neck = cylinder(0.2, 0.3, black);
+  neck.position.y = 0.2;
+  const body = box(1.12, 1.15, 0.8, white, 0.26);
+  body.position.y = -0.46;
+  const chest = box(0.52, 0.12, 0.06, paint(LIME), 0.03);
+  chest.position.set(0, -0.24, 0.4);
+  robot.add(head, neck, body, chest);
+  // The feet stay where they are while the body turns.
+  const feet = new THREE.Group();
+  feet.position.copy(robot.position);
+  for (const x of [-0.29, 0.29]) {
+    const leg = cylinder(0.14, 0.7, black);
+    leg.position.set(x, -1.35, 0);
+    const foot = box(0.42, 0.24, 0.66, white, 0.11);
+    foot.position.set(x, -1.86, 0.1);
+    feet.add(leg, foot);
+  }
+
+  const shoulder = new THREE.Vector3();
+  const reach = new THREE.Vector3();
+  const up = new THREE.Vector3(0, 1, 0);
+  const arms = [-1, 1].map((side) => {
+    const arm = solid(new THREE.CapsuleGeometry(0.12, 1, 8, 20), black);
+    const hand = solid(new THREE.SphereGeometry(0.19, 28, 20), white);
+    robot.add(arm, hand);
+    return { side, arm, hand };
+  });
+  const SIZE = 0.6;
+  const REACH = 1.42;
+  const TURN = 1.32;
+  const blocks = Array.from({ length: 5 }, () => box(SIZE, SIZE, SIZE, paint(GREY), 0.09));
+  group.add(robot, feet, ...blocks);
+  const grey = new THREE.Color(GREY);
+  const lime = new THREE.Color(LIME);
+  const STEP = 1.35;
+  const spot = (block: THREE.Object3D, turn: number, y: number) => {
+    block.position.set(robot.position.x + Math.sin(turn) * REACH, y, robot.position.z + Math.cos(turn) * REACH);
+    block.rotation.y = turn;
+  };
+  return {
+    group,
+    update(t) {
+      const cycle = t % (STEP * 5 + 2.6);
+      const n = Math.min(5, Math.floor(cycle / STEP));
+      const k = n < 5 ? cycle / STEP - n : 0;
+      const there = smoothstep(k, 0.18, 0.55);
+      const back = smoothstep(k, 0.68, 0.98);
+      const rest = -0.62;
+      const top = -1.68 + n * SIZE;
+      const lift = Math.sin(there * Math.PI) * 0.25;
+      const turn = TURN * there * (1 - back);
+      const height = lerp(rest, top, there) + lift;
+      const handY = lerp(height, rest, back);
+      const done = n === 5 ? smoothstep(cycle - STEP * 5, 0, 0.3) : 0;
+      group.rotation.set(0.1, -0.22, 0);
+      robot.rotation.y = turn;
+      head.rotation.set(done * 0.16 * Math.sin(t * 9), 0.22 * done - turn * 0.25, 0);
+      body.scale.y = 1 + 0.012 * Math.sin(t * 4);
+      const blink = t % 3.1 < 0.12 ? 0.1 : 1;
+      for (const eye of eyes) eye.scale.set(1 + done * 0.35, blink * (1 - done * 0.45), 1);
+      for (const { side, arm, hand } of arms) {
+        shoulder.set(side * 0.6, -0.12, 0.05);
+        hand.position.set(side * (SIZE / 2 + 0.12 + 0.1 * back * (1 - back) * 4), handY, REACH - 0.12);
+        hand.position.lerp(reach.set(side * 0.78, -0.95, 0.12), done);
+        reach.subVectors(hand.position, shoulder);
+        arm.scale.y = reach.length() / 1.24;
+        arm.position.copy(shoulder).addScaledVector(reach, 0.5);
+        arm.quaternion.setFromUnitVectors(up, reach.normalize());
+      }
+      const leave = 1 - smoothstep(cycle, STEP * 5 + 2.1, STEP * 5 + 2.6);
+      blocks.forEach((block, i) => {
+        const placed = i < n || (i === n && k > 0.6);
+        block.scale.setScalar(i > n ? 0.001 : Math.max(0.001, (i === n ? smoothstep(k, 0, 0.16) : 1) * leave));
+        if (placed) spot(block, TURN, -1.68 + i * SIZE);
+        else spot(block, turn, height);
+        const color = (block.material as THREE.MeshStandardMaterial).color;
+        color.lerpColors(grey, lime, i < n ? 1 : i === n ? smoothstep(k, 0.55, 0.75) : 0);
+      });
+    },
+  };
+}
+
 /** Own it to the end: a ball visits every stage, and the ring closes. */
 function ownership(): Model {
   const group = new THREE.Group();
@@ -254,7 +366,7 @@ function checking(): Model {
 export function create(): Scene3D {
   const scene = new THREE.Scene();
   lights(scene, 4);
-  const models = [ownership(), obsession(), urgency(), honesty(), checking()].map((m) => ({
+  const models = [commitment(), ownership(), obsession(), urgency(), honesty(), checking()].map((m) => ({
     ...m,
     holder: new THREE.Group(),
     size: 0,

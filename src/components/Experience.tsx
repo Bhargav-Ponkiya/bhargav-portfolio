@@ -1,4 +1,5 @@
 import { jobs } from "@/content/experience";
+import Timeline from "./Timeline";
 
 // Highlights the **marked** part.
 function Marked({ text }: { text: string }) {
@@ -18,6 +19,7 @@ export default function Experience() {
           I started before I finished my degree. Since then: healthcare tools, an online
           shop, compliance and payments software, and now leading engineering at an AI startup.
         </p>
+        <Timeline />
 
         <div className="mt-10">
           {jobs.map((job) => (

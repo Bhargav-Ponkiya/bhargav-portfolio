@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { Scene3D, Stage } from "@/three/stage";
 
-const scenes: Record<string, () => Promise<{ create: (canvas: HTMLCanvasElement) => Scene3D }>> = {
-  game: () => import("@/three/game"),
+const scenes: Record<string, () => Promise<{ create: () => Scene3D }>> = {
+  wave: () => import("@/three/wave"),
   stack: () => import("@/three/stack"),
   values: () => import("@/three/values"),
 };
@@ -46,7 +46,6 @@ export default function Scene({
           setStage(mounted);
         } catch {
           // No WebGL: the page works without the picture.
-          element.dispatchEvent(new Event("noscene"));
         }
       },
       { rootMargin: "700px" },

@@ -1,14 +1,13 @@
 import Image from "next/image";
 import portrait from "@/assets/portrait-cutout.webp";
 import { profile } from "@/content/profile";
-import Game from "./Game";
+import { values } from "@/content/values";
+import Scene from "./Scene";
 import Tilt from "./Tilt";
-import Timeline from "./Timeline";
 
 export default function Hero() {
   return (
-    <>
-      <section aria-labelledby="intro" className="hero">
+      <section aria-labelledby="intro" className="hero block-night">
         <div className="hero-text wrap grid gap-x-12 gap-y-6 pt-6 lg:grid-cols-[1fr_20rem] lg:items-center lg:pt-10">
           <div>
             <h1 id="intro" className="text-[clamp(2.6rem,5.6vw,5.1rem)] leading-[0.98]">
@@ -40,11 +39,17 @@ export default function Hero() {
             </div>
           </Tilt>
         </div>
-        <Game />
+        <Scene name="wave" className="hero-wave" />
+        <ul className="hero-values wrap">
+          {values.map(
+            (v) =>
+              v.short && (
+                <li key={v.short}>
+                  <a href="#how-i-work">{v.short}</a>
+                </li>
+              ),
+          )}
+        </ul>
       </section>
-      <div className="wrap pb-16 lg:pb-20">
-        <Timeline />
-      </div>
-    </>
   );
 }

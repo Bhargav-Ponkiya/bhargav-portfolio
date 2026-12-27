@@ -8,12 +8,10 @@ export interface Scene3D {
   /** `pointer` runs from -1 to 1 on both axes, already smoothed. */
   update(time: number, dt: number, pointer: THREE.Vector2): void;
   select?(index: number): void;
-  /** Places the camera itself, instead of fitting `view`. */
-  layout?(camera: THREE.PerspectiveCamera): void;
   /** Jumps to the finished state, for visitors who turned motion off. */
   finish?(): void;
   /** Listens for input. Returns how to stop. */
-  attach?(camera: THREE.PerspectiveCamera): () => void;
+  attach?(camera: THREE.PerspectiveCamera, canvas: HTMLCanvasElement): () => void;
 }
 
 export interface Stage {
@@ -24,7 +22,7 @@ export interface Stage {
 /** Runs a scene in a canvas. It only draws while the canvas is on screen. */
 export function mount(
   canvas: HTMLCanvasElement,
-  create: (canvas: HTMLCanvasElement) => Scene3D,
+  create: () => Scene3D,
 ): Stage {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
@@ -32,7 +30,7 @@ export function mount(
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
 
-  const { scene, view, update, select, layout, attach, finish } = create(canvas);
+  const { scene, view, update, select, attach, finish } = create();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.55;
@@ -50,11 +48,8 @@ export function mount(
     camera.aspect = w / h;
     const slope = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
     const distance = Math.max(view.height / 2 / slope, view.width / 2 / (slope * camera.aspect));
-    if (layout) layout(camera);
-    else {
-      camera.position.copy(view.target).addScaledVector(direction, distance);
-      camera.lookAt(view.target);
-    }
+    camera.position.copy(view.target).addScaledVector(direction, distance);
+    camera.lookAt(view.target);
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
   };
@@ -121,7 +116,7 @@ export function mount(
       run();
     }),
   ];
-  const detach = still ? undefined : attach?.(camera);
+  const detach = still ? undefined : attach?.(camera, canvas);
   const dispose = () => {
     cancelAnimationFrame(frame);
     for (const o of observers) o.disconnect();

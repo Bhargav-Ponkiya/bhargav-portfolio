@@ -23,7 +23,7 @@ No environment variables.
 | `src/content/values.ts` | How I work: each value with something to check |
 | `src/components/Timeline.tsx` | The career timeline, drawn to scale from the real dates |
 | `src/three/` | The 3D scenes (plain Three.js). They load only when nearly on screen, stop when off screen, and show one still frame if the visitor prefers less motion |
-| `src/three/game.ts` | The game on the first screen: collect five parts, avoid the bugs, launch. Mouse, tap or arrow keys |
+| `src/three/wave.ts` | The first screen: a sea of columns that rises under the mouse |
 | `src/components/WakeServers.tsx` | Wakes the two free demo servers when a visitor starts reading |
 | `resume.tex`, `resume.cls` | The CV. Run `pdflatex resume.tex` twice and copy the PDF to `public/Bhargav-Ponkiya-CV.pdf` |
 

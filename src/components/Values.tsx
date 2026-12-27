@@ -12,9 +12,8 @@ export default function Values() {
         <h2 id="values-title" className="section-title rise">
           How I work
         </h2>
-        <p className="rise mt-5 max-w-2xl text-xl leading-snug">
-          AI can write code for anyone now. It can’t care whether your product works. When I
-          commit to something, I do.
+        <p className="rise mt-5 max-w-2xl text-balance text-xl leading-snug">
+          AI can write code for anyone now. It can’t care whether your product works. I do.
         </p>
         <div className="scrolly mt-6 lg:grid-cols-[1.05fr_1fr]">
           <div className="scrolly-picture">

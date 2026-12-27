@@ -167,7 +167,7 @@ mark {
   color: var(--ink);
 }
 
-/* The tech stack is dark in both themes */
+/* The first screen and the tech stack are dark in both themes */
 .block-night {
   color-scheme: dark;
   --page: var(--night);
@@ -204,25 +204,35 @@ mark {
   overflow: clip;
 }
 
-/* The rocket flies up behind the text */
-.game-canvas {
-  position: absolute;
-  inset: 0;
+/* The 3D sea fades out below the text */
+.hero-wave {
   z-index: -1;
+  height: 16rem;
+  margin-top: 0.5rem;
+  mask-image: linear-gradient(transparent, #000 30%, #000 82%, transparent);
 }
 
-.game-floor {
-  position: relative;
-  height: 27rem;
+.hero-values {
+  display: grid;
+  gap: 0.9rem 2rem;
+  padding-block: 0.5rem 2.25rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
-.game-hint {
-  position: absolute;
-  inset: auto 0 0.75rem;
-  padding-inline: 1.25rem;
-  text-align: center;
-  color: var(--soft);
-  pointer-events: none;
+.hero-values a {
+  display: block;
+  height: 100%;
+  padding-top: 0.8rem;
+  border-top: 2px solid var(--ink);
+}
+
+.hero-values a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .portrait {
@@ -271,9 +281,14 @@ mark {
 }
 
 @media (min-width: 64rem) {
-  .game-floor {
-    height: max(21rem, calc(100svh - 36.5rem));
-    max-height: 30rem;
+  .hero-wave {
+    height: max(16rem, calc(100svh - 40rem));
+    max-height: 32rem;
+    margin-top: 0;
+  }
+
+  .hero-values {
+    grid-template-columns: repeat(4, 1fr);
   }
 
   .scrolly-picture {
