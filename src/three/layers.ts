@@ -1,16 +1,8 @@
 import * as THREE from "three";
-import { BLACK, box, cylinder, GREY, label, LIME, paint, WHITE } from "./kit";
+import { BLACK, box, cylinder, GREY, paint, WHITE } from "./kit";
 
-export const SIZE = 3.6;
-export const THICK = 0.36;
-
-export interface Layer {
-  group: THREE.Group;
-  slab: THREE.MeshStandardMaterial;
-  /** The working parts on top. Scale y from 0 to 1 to raise them. */
-  parts: THREE.Group;
-  update(time: number): void;
-}
+const SIZE = 3.6;
+const THICK = 0.36;
 
 type Parts = (group: THREE.Group, dark: boolean, accent: string) => (time: number) => void;
 
@@ -152,15 +144,12 @@ const builders: Record<string, Parts> = {
   },
 };
 
-export function layer(kind: keyof typeof builders, name: string, color: string, accent = LIME): Layer {
-  const dark = color === BLACK;
+/** A slab with a small working model of the layer on top. */
+export function layer(kind: string, color: string, accent: string) {
   const group = new THREE.Group();
-  const slab = paint(color);
-  group.add(box(SIZE, THICK, SIZE, slab, 0.1));
-  const text = label(name, 0.27, dark ? WHITE : "#101211");
-  text.position.set(-SIZE / 2 + 0.2 + text.userData.width / 2, 0, SIZE / 2 + 0.004);
+  group.add(box(SIZE, THICK, SIZE, paint(color), 0.1));
   const parts = new THREE.Group();
   parts.position.y = THICK / 2;
-  group.add(text, parts);
-  return { group, slab, parts, update: builders[kind](parts, dark, accent) };
+  group.add(parts);
+  return { group, update: builders[kind](parts, color === BLACK, accent) };
 }

@@ -5,8 +5,6 @@ import type { Scene3D, Stage } from "@/three/stage";
 
 const scenes: Record<string, () => Promise<{ create: () => Scene3D }>> = {
   wave: () => import("@/three/wave"),
-  stack: () => import("@/three/stack"),
-  values: () => import("@/three/values"),
 };
 
 /**

@@ -19,6 +19,7 @@
   --ink: #101211;
   --soft: #515754;
   --focus: #1f4fff;
+  --tile: #e9ede6;
 
   --lime: #cdf265;
   --night: #0b0c0c;
@@ -35,6 +36,7 @@ html[data-theme="dark"] {
   --ink: #f3f5f2;
   --soft: #abb2ae;
   --focus: #8fa8ff;
+  --tile: #b9c1ba;
 }
 
 html {
@@ -147,14 +149,6 @@ body {
   }
 }
 
-mark {
-  background: var(--lime);
-  color: #101211;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  padding: 0.1em 0.2em;
-}
-
 /* Contact keeps one colour in both themes */
 .block-lime {
   color-scheme: light;
@@ -175,6 +169,7 @@ mark {
   --ink: #f3f5f2;
   --soft: #b4bbb7;
   --focus: #cdf265;
+  --tile: #1a1d1c;
   --line: #363b38;
   background: var(--night);
   color: var(--ink);
@@ -190,54 +185,81 @@ mark {
 }
 
 .panel-pulseboard {
-  background: var(--night);
+  background: #ff7a59;
 }
 
 .panel-tillpause {
   background: var(--yellow);
 }
 
-/* ── 3D ── */
+/* ── First screen ── */
 .hero {
   position: relative;
   isolation: isolate;
   overflow: clip;
+  padding-bottom: 1.75rem;
 }
 
-/* The 3D sea fades out below the text */
+/* The 3D sea lies behind the lower half */
 .hero-wave {
+  position: absolute;
+  inset: auto 0 0;
   z-index: -1;
-  height: 16rem;
-  margin-top: 0.5rem;
-  mask-image: linear-gradient(transparent, #000 30%, #000 82%, transparent);
+  height: 24rem;
+  mask-image: linear-gradient(transparent, #000 45%), linear-gradient(90deg, rgb(0 0 0 / 0.35) 45%, #000 80%);
+  mask-composite: intersect;
+}
+
+.hero-text {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 1.25rem 1.75rem;
+}
+
+.hero-title {
+  font-size: clamp(2.1rem, 9.6vw, 3.4rem);
+}
+
+.hero-lead {
+  max-width: 42rem;
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.hero-photo {
+  order: -1;
 }
 
 .hero-values {
   display: grid;
-  gap: 0.9rem 2rem;
-  padding-block: 0.5rem 2.25rem;
-  font-size: 1.2rem;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
+  gap: 0.6rem;
 }
 
 .hero-values a {
-  display: block;
+  display: grid;
+  align-items: center;
   height: 100%;
-  padding-top: 0.8rem;
-  border-top: 2px solid var(--ink);
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: rgb(18 21 20 / 0.92);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+  transition: border-color 0.15s;
 }
 
 .hero-values a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  border-color: var(--lime);
 }
 
+/* On a phone the photo is a wide panel. Beside the text it is a card. */
 .portrait {
   position: relative;
-  aspect-ratio: 1 / 1.08;
+  height: clamp(11rem, 52vw, 17rem);
   overflow: hidden;
   border-radius: 1.25rem;
   background: var(--lime);
@@ -247,28 +269,112 @@ mark {
   position: absolute;
   bottom: 0;
   left: 50%;
-  width: 118%;
+  width: auto;
+  height: 97%;
   max-width: none;
   translate: calc(-50% + var(--turn-x, 0) * 14px) calc(2% + var(--turn-y, 0) * 8px);
   transition: translate 0.25s ease-out;
 }
 
-/* A picture that stays while its text scrolls past */
-.scrolly {
+@media (min-width: 40rem) {
+  .hero-values {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 48rem) {
+  .hero-text {
+    padding-top: 2.75rem;
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .hero-photo {
+    order: 0;
+  }
+
+  .portrait {
+    height: auto;
+    aspect-ratio: 1 / 1.08;
+  }
+
+  .portrait-image {
+    width: 118%;
+    height: auto;
+  }
+}
+
+/* The whole first screen, values included, fits under the header */
+@media (min-width: 64rem) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: min(calc(100svh - 4rem), 60rem);
+  }
+
+  .hero-text {
+    grid-template-columns: minmax(0, 1fr) clamp(15rem, 40svh, 25rem);
+    gap: 4rem;
+    margin-block: auto;
+  }
+
+  .hero-title {
+    font-size: min(5.6vw, 10.5svh, 5.4rem);
+  }
+
+  .hero-lead {
+    font-size: 1.25rem;
+  }
+
+  .hero-values {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.9rem;
+  }
+
+  .hero-wave {
+    height: 62%;
+  }
+}
+
+/* ── 3D ── */
+/* A small 3D object beside its text */
+.tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--tile);
+}
+
+.values,
+.stack {
   display: grid;
-  column-gap: 4rem;
+  gap: 2.25rem 2.5rem;
 }
 
-.scrolly-picture {
-  position: sticky;
-  top: 4rem;
-  z-index: 1;
-  height: 40svh;
-  background: var(--page);
+/* On a phone the object sits beside the title, and the text runs below */
+.values > *,
+.stack > * {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 0.9rem 1.1rem;
+  align-items: center;
+  align-content: start;
 }
 
-.step {
-  transition: opacity 0.3s;
+.values-tile,
+.stack-tile {
+  aspect-ratio: 1;
+}
+
+.values > * > :nth-child(n + 3),
+.stack > * > :nth-child(n + 3) {
+  grid-column: 1 / -1;
+}
+
+.stack > * > :nth-child(4) {
+  margin-top: -0.4rem;
 }
 
 .tilt {
@@ -280,21 +386,103 @@ mark {
   transition: transform 0.25s ease-out;
 }
 
+@media (min-width: 40rem) {
+  .stack {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .values > * {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 0.6rem 1.5rem;
+    align-items: start;
+  }
+
+  .values-tile {
+    grid-row: 1 / 3;
+  }
+
+  .values > * > :nth-child(3) {
+    grid-column: 2;
+  }
+}
+
+/* Seven layers: three, then four */
 @media (min-width: 64rem) {
-  .hero-wave {
-    height: max(16rem, calc(100svh - 40rem));
-    max-height: 32rem;
-    margin-top: 0;
+  .values {
+    grid-template-columns: 1fr 1fr;
   }
 
-  .hero-values {
-    grid-template-columns: repeat(4, 1fr);
+  .stack {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 3rem 1.5rem;
   }
 
-  .scrolly-picture {
-    top: 16svh;
-    height: 72svh;
-    align-self: start;
+  .stack > * {
+    display: block;
+  }
+
+  .stack dt {
+    margin-top: 1rem;
+  }
+
+  .stack dd {
+    margin-top: 0.5rem !important;
+  }
+
+  .stack > * {
+    grid-column: span 3;
+  }
+
+  .stack > :nth-child(-n + 3) {
+    grid-column: span 4;
+  }
+
+  .stack-tile {
+    aspect-ratio: auto;
+    height: 13rem;
+  }
+}
+
+/* ── One job ── */
+.job {
+  display: grid;
+  gap: 1.5rem 3rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--page);
+}
+
+.job + .job {
+  margin-top: 1rem;
+}
+
+.results {
+  display: grid;
+  gap: 1.25rem 2rem;
+}
+
+.results > li {
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--ink);
+}
+
+@media (min-width: 40rem) {
+  .results {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 64rem) {
+  .job {
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 80rem) {
+  .results:not(:has(> :nth-child(4):last-child)) {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 

@@ -1,11 +1,10 @@
 import * as THREE from "three";
 import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { BLACK, box, cylinder, ease, GREY, label, LIME, lights, paint, RED, solid, WHITE } from "./kit";
-import type { Scene3D } from "./stage";
+import { BLACK, box, cylinder, GREY, label, LIME, lights, paint, RED, solid, WHITE } from "./kit";
+import type { Tile } from "./gallery";
 
 interface Model {
   group: THREE.Group;
-  /** `t` starts at 0 each time the model comes on stage. */
   update(t: number): void;
 }
 
@@ -362,50 +361,40 @@ function checking(): Model {
   };
 }
 
-/** One small model per value. The next one grows in as the last one leaves. */
-export function create(): Scene3D {
+const models: [make: () => Model, still: number][] = [
+  [commitment, 5.2],
+  [ownership, 3.4],
+  [obsession, 5],
+  [urgency, 1.2],
+  [honesty, 4],
+  [checking, 6],
+];
+
+/** One small model per value, in the order of the list on the page. */
+export function create(index: number): Tile {
   const scene = new THREE.Scene();
-  lights(scene, 4);
-  const models = [commitment(), ownership(), obsession(), urgency(), honesty(), checking()].map((m) => ({
-    ...m,
-    holder: new THREE.Group(),
-    size: 0,
-    since: 0,
-  }));
-  for (const m of models) {
-    m.holder.add(m.group);
-    scene.add(m.holder);
-  }
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.ShadowMaterial({ opacity: 0.1 }));
+  lights(scene, 4, 512);
+  const [make, still] = models[index];
+  const model = make();
+  const holder = new THREE.Group();
+  holder.add(model.group);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.ShadowMaterial({ opacity: 0.12 }));
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = -2;
   floor.receiveShadow = true;
-  scene.add(floor);
-
-  let active = 0;
+  scene.add(holder, floor);
   return {
     scene,
+    still,
     view: {
-      width: 5.5,
+      width: 5.2,
       height: 5,
-      target: new THREE.Vector3(0, -0.15, 0),
+      target: new THREE.Vector3(0, -0.3, 0),
       from: new THREE.Vector3(0, 0.38, 1),
     },
-    select(index) {
-      if (index === active) return;
-      active = index;
-      models[index].since = 0;
-    },
-    update(_t, dt, pointer) {
-      models.forEach((m, i) => {
-        m.size = ease(m.size, i === active ? 1 : 0, dt, i === active ? 5 : 9);
-        m.holder.visible = m.size > 0.01;
-        if (!m.holder.visible) return;
-        m.since += dt;
-        m.holder.scale.setScalar(m.size);
-        m.holder.rotation.set(pointer.y * 0.12, pointer.x * 0.35 + (1 - m.size) * 1.2, 0);
-        m.update(m.since);
-      });
+    update(time, pointer) {
+      holder.rotation.set(pointer.y * 0.08, pointer.x * 0.22, 0);
+      model.update(time);
     },
   };
 }

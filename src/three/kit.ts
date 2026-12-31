@@ -26,11 +26,11 @@ export const cylinder = (r: number, h: number, material: THREE.Material) =>
 export const ease = (from: number, to: number, dt: number, speed = 6) =>
   THREE.MathUtils.damp(from, to, speed, dt);
 
-export function lights(scene: THREE.Scene, reach = 5) {
+export function lights(scene: THREE.Scene, reach = 5, detail = 1024) {
   const sun = new THREE.DirectionalLight("#ffffff", 2.1);
   sun.position.set(2.5, 9, 5);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.mapSize.set(detail, detail);
   sun.shadow.radius = 7;
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.03;

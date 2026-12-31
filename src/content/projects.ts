@@ -50,7 +50,7 @@ export const projects: Project[] = [
     promise: "Answers customers by voice, and shows the source.",
     how: "Speech streams over WebRTC to a Node.js service that searches the company’s documents. Code checks that every answer has a source.",
     result:
-      "a median 0.94 s to start replying at the server, 1.59 s for the caller. In 40 replies to 10 questions the documents don’t cover, it made up none.",
+      "a median 0.98 s to start replying at the server, 1.63 s for a caller in India (58 replies). In 40 replies to 10 questions the documents don’t cover, it made up none.",
     source: "https://github.com/Bhargav-Ponkiya/debrief#measured-results",
     note: `${COLD_START} In the EU, UK and some other countries you hear a recorded call.`,
     stack: "Node.js, Express, React, LiveKit, Deepgram, Gemini, MongoDB",
@@ -74,7 +74,7 @@ export const projects: Project[] = [
     code: "https://github.com/Bhargav-Ponkiya/tillpause",
     image: {
       src: tillpause,
-      alt: "Tillpause. A $140 refund waits at a closed gate, above the audit log.",
+      alt: "Tillpause. A $140 refund waits at a closed gate, above the email that asks a manager to decide.",
     },
   },
   {
